@@ -1,0 +1,8 @@
+---
+// Paneles a rompejunta, como la fachada. Siempre salen igual: la semilla es fija.
+interface Props { filas?: number; semilla?: number; clase?: string } const { filas = 9, semilla = 7, clase = '' } = Astro.props;
+let s = semilla; const r = () => ((s = (s * 16807) % 2147483647) / 2147483647);
+const C = ['naranja', 'naranja', 'teja', 'salmon', 'ambar', 'naranja', 'ladrillo', 'salmon', 'tabaco', 'teja']; let ant = '';
+const F = Array.from({ length: filas }, () => Array.from({ length: 5 + Math.floor(r() * 2) }, () => { let c = C[Math.floor(r() * C.length)]; if (c === ant) c = C[(C.indexOf(c) + 3) % C.length]; ant = c; return [c, (1 + r() * 2.4).toFixed(2)]; }));
+---
+<div class:list={['muro', clase]} aria-hidden="true">{F.map((f, n) => <div style={`--n:${n}`}>{f.map(([c, a]) => <i style={`--c:var(--${c});--a:${a}`}></i>)}</div>)}</div>

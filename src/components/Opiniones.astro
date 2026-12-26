@@ -1,0 +1,11 @@
+---
+import { locales, opiniones, texto, textos as T, mapa, opinar, type Lang } from '../lib/web'; const { lang } = Astro.props as { lang: Lang }, t = texto(lang), x = (a: string, b: string) => (lang === 'es' ? a : b), N = (n: number) => n.toLocaleString('es-ES');
+---
+<section class="op negro" id="opiniones"><div class="marco"><h2 class="titulo">{t(T.opinionesTitulo)}</h2>
+  <div class="op__f"><div class="op__n">{locales.map((l) => <div><p class="op__g">{N(l.valoracion.media)}</p><p><b>{l.nombre}</b><br />{N(l.valoracion.numero)} {x('reseñas en Google', 'ressenyes a Google')}</p><p><a class="enlace" href={mapa(l)} rel="noopener">{x('Leerlas', 'Llegir-les')}</a> <a class="enlace" href={opinar(l)} rel="noopener">{x('Dejar la tuya', 'Deixar la teva')}</a></p></div>)}</div>
+  <div class="op__q">{opiniones.map((o) => <blockquote><p>«{t(o.texto)}»</p><footer>{x('En Google', 'A Google')}{o.local && `, ${locales.find((l) => l.id === o.local)?.nombre ?? ''}`}</footer></blockquote>)}</div></div>
+</div></section>
+<style>
+  .op { padding-block: var(--aire); } .op__f { display: grid; gap: 3rem; margin-top: clamp(2rem, 4vw, 3.5rem); } .op__n { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; align-content: start; } .op__g { font: 900 clamp(5rem, 3rem + 8vw, 10rem)/.85 var(--ft); font-stretch: 68%; color: var(--ambar); letter-spacing: -.03em; margin-bottom: .1em; } .op a { display: inline-flex; min-height: 2.75rem; align-items: center; margin-right: 1rem; }
+  .op__q { display: grid; gap: 2.25rem; align-content: start; } blockquote p { font: 650 clamp(1.375rem, 1.1rem + 1.3vw, 2.125rem)/1.18 var(--ft); font-stretch: 84%; } blockquote footer { margin-top: .6rem; color: var(--gris-luz); } @media (min-width: 60rem) { .op__f { grid-template-columns: 1fr 1fr; gap: 5rem; } }
+</style>

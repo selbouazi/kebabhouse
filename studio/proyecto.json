@@ -1,0 +1,6 @@
+{
+  "_ayuda": "Proyecto de Sanity del panel. El projectId sale al crear el proyecto (LEEME.md) y no es secreto. Mientras esté vacío, la web usa src/data/contenido.json.",
+  "projectId": "jv1a0sc1",
+  "dataset": "production",
+  "studioHost": "kebabhouse-panel"
+}

@@ -1,0 +1,86 @@
+{
+ "fachada-dia": {
+  "src": "/img/fachada-dia.webp",
+  "peq": "/img/fachada-dia-m.webp",
+  "w": 1241,
+  "h": 1147
+ },
+ "fachada-noche": {
+  "src": "/img/fachada-noche.webp",
+  "peq": "/img/fachada-noche-m.webp",
+  "w": 1319,
+  "h": 1218
+ },
+ "interior": {
+  "src": "/img/interior.webp",
+  "peq": "/img/interior-m.webp",
+  "w": 931,
+  "h": 596
+ },
+ "cunit": {
+  "src": "/img/cunit.webp",
+  "peq": "/img/cunit-m.webp",
+  "w": 1500,
+  "h": 937
+ },
+ "barra": {
+  "src": "/img/barra.webp",
+  "peq": "/img/barra-m.webp",
+  "w": 1176,
+  "h": 1024
+ },
+ "taco": {
+  "src": "/img/taco.webp",
+  "peq": "/img/taco-m.webp",
+  "w": 1500,
+  "h": 1124
+ },
+ "taco-tabla": {
+  "src": "/img/taco-tabla.webp",
+  "peq": "/img/taco-tabla-m.webp",
+  "w": 1500,
+  "h": 956
+ },
+ "tacos-dos": {
+  "src": "/img/tacos-dos.webp",
+  "peq": "/img/tacos-dos-m.webp",
+  "w": 1179,
+  "h": 908
+ },
+ "durum-gratinado": {
+  "src": "/img/durum-gratinado.webp",
+  "peq": "/img/durum-gratinado-m.webp",
+  "w": 1500,
+  "h": 2000
+ },
+ "durum": {
+  "src": "/img/durum.webp",
+  "peq": "/img/durum-m.webp",
+  "w": 1500,
+  "h": 843
+ },
+ "plato-salsa": {
+  "src": "/img/plato-salsa.webp",
+  "peq": "/img/plato-salsa-m.webp",
+  "w": 1219,
+  "h": 1061
+ },
+ "plato-kebab": {
+  "src": "/img/plato-kebab.webp",
+  "peq": "/img/plato-kebab-m.webp",
+  "w": 1000,
+  "h": 944
+ },
+ "plato-gratinado": {
+  "src": "/img/plato-gratinado.webp",
+  "peq": "/img/plato-gratinado-m.webp",
+  "w": 1000,
+  "h": 967
+ },
+ "cazuela": {
+  "src": "/img/cazuela.webp",
+  "peq": "/img/cazuela-m.webp",
+  "w": 1000,
+  "h": 936
+ }
+}

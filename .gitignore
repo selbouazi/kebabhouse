@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.astro/
+auditoria/
+blender/salida/
+.taste-skill/
+studio/dist/
+studio/.sanity/
+originales/
+studio/carga/
+docs/
+venta/
+.vercel/
+.env*

@@ -1,0 +1,6 @@
+---
+import Pincho from './Pincho.astro'; import { ajustes } from '../lib/web';
+interface Props { luz?: boolean; clase?: string; dos?: boolean } const { luz, clase = '', dos } = Astro.props;
+const [a, ...b] = (ajustes.nombre as string).split(' ');
+---
+<span class:list={['rot', luz && 'rot--luz', clase]}><span>{a}</span><Pincho />{dos && <br />}<b>{b.join(' ')}</b></span>

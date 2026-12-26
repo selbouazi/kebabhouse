@@ -1,0 +1,24 @@
+{
+  "name": "kebabhouse-panel",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Panel de Kebab House (Sanity Studio): carta, agotados, ofertas, cupones, locales, horarios, textos, fotos, colores y redes.",
+  "scripts": {
+    "dev": "sanity dev",
+    "prueba": "vite --config panel/demo/vite.config.ts",
+    "build": "sanity build",
+    "deploy": "sanity deploy",
+    "validar": "sanity schema validate",
+    "cargar": "sanity dataset import carga/kebabhouse.ndjson production --missing"
+  },
+  "dependencies": {
+    "@sanity/icons": "^5.4.1",
+    "@sanity/locale-es-es": "^1.2.41",
+    "@sanity/ui": "^4.4.17",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "sanity": "^7.1.0",
+    "styled-components": "^6.7.0"
+  }
+}

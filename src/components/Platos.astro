@@ -1,0 +1,16 @@
+---
+import { escaparate, platos, texto, textos as T, euros, rutas, type Lang } from '../lib/web'; const { lang } = Astro.props as { lang: Lang }, t = texto(lang), x = (a: string, b: string) => (lang === 'es' ? a : b);
+const P = escaparate.map((e) => ({ p: platos.find((p) => p.id === e.plato), f: e.foto, c: e.recortada ? 'corte' : 'foto' })).filter((q) => q.p && q.f).slice(0, 3);
+---
+<section class="pl claro" id="platos"><div class="pl__fila">
+  <div class="pl__tit"><h2 class="titulo">{t(T.platosTitulo)}</h2><a class="boton boton--tinta" href={rutas.carta[lang]}>{x('Toda la carta', 'Tota la carta')}</a></div>
+  {P.map(({ p, f, c }) => <button type="button" class={`pl__p pl__p--${c}`} data-plato={p!.id}><img src={f.src} srcset={f.peq && `${f.peq} 760w, ${f.src} ${f.w}w`} sizes="(max-width: 59.99rem) 100vw, 55vw" width={f.w} height={f.h} alt="" loading="lazy" /><span class="pl__pie negro"><span class="sub">{t(p!.nombre)}</span>{p!.precio != null && <span class="precio">{euros(p!.precio)}</span>}<span class="pl__mas">{x('Añadir', 'Afegir')}</span></span></button>)}
+</div></section>
+<style>
+  .pl { background: #7a3216; padding-block: var(--junta); } .pl__fila { display: grid; gap: var(--junta); grid-template-columns: minmax(0, 1fr); }
+  .pl__tit { background: var(--ambar); padding: clamp(2.5rem, 5vw, 5rem) var(--margen); display: grid; gap: 2rem; justify-items: start; align-content: space-between; }
+  .pl__p { position: relative; display: block; text-align: left; overflow: clip; min-height: 24rem; background: var(--teja); } .pl__p > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--sale); } .pl__p--corte > img { inset: 6% 8% 18%; width: 84%; height: 76%; object-fit: contain; filter: drop-shadow(0 1rem 1rem rgb(40 10 0 / .4)); } .pl__p--corte { background: var(--salmon); }
+  @media (hover: hover) { .pl__p:hover > img { transform: scale(1.04); } .pl__p--corte:hover > img { transform: rotate(9deg) scale(1.03); } .pl__p:hover .pl__mas { background: var(--rojo); color: #fff; } } .pl__p:focus-visible { outline: 4px solid var(--luz); outline-offset: -8px; }
+  .pl__pie { position: absolute; left: 0; bottom: 0; right: 0; display: flex; align-items: center; gap: 1rem; padding-left: 1.25rem; min-height: 3.75rem; } .pl__mas { margin-left: auto; align-self: stretch; display: flex; align-items: center; padding: 0 1.25rem; background: var(--luz); color: var(--negro); font: 750 1.0625rem/1 var(--ft); font-stretch: 88%; transition: background-color .18s, color .18s; } .pl__pie .precio { margin-left: auto; } .pl__pie .precio + .pl__mas { margin-left: 0; }
+  @media (min-width: 60rem) { .pl__fila { grid-template-columns: repeat(12, minmax(0, 1fr)); grid-auto-rows: clamp(26rem, 38vw, 38rem); } .pl__fila > :nth-child(1) { grid-column: span 5; } .pl__fila > :nth-child(2) { grid-column: span 7; } .pl__fila > :nth-child(3) { grid-column: span 5; order: 1; } .pl__fila > :nth-child(4) { grid-column: span 7; } .pl__tit { padding-left: max(var(--margen), (100vw - 88rem) / 2); } }
+</style>

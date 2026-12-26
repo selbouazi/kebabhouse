@@ -1,0 +1,5 @@
+---
+import P from '../../components/paginas/Local.astro'; import { locales } from '../../lib/web';
+export const getStaticPaths = () => locales.map((l) => ({ params: { local: l.id } }));
+---
+<P lang="ca" id={Astro.params.local!} />

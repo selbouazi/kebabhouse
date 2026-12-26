@@ -1,0 +1,13 @@
+---
+import Layout from '../../layouts/Layout.astro'; import Muro from '../Muro.astro'; import Locales from '../Locales.astro'; import CartaPrevia from '../CartaPrevia.astro'; import Estado from '../Estado.astro';
+import { ajustes, locales, texto, rutas, direccion, tel, telUnido, opinar, type Lang } from '../../lib/web'; const { lang, id } = Astro.props as { lang: Lang; id: string }, l = locales.find((q) => q.id === id)!, t = texto(lang), x = (a: string, b: string) => (lang === 'es' ? a : b), otro = locales.find((q) => q.id !== id);
+const en = lang === 'ca' && /^El /.test(l.nombre) ? `al ${l.nombre.slice(3)}` : `${x('en', 'a')} ${l.nombre}`, D = l.fotoDentro;
+---
+<Layout {lang} ruta={`local-${id}`} title={`Kebab halal ${en} | ${ajustes.nombre}`} description={x(`${ajustes.nombre} ${en}: ${direccion(l)}. Kebabs, tacos, gratinados y pizzas halal. Horario, teléfono ${l.telefono} y cómo llegar.`, `${ajustes.nombre} ${en}: ${direccion(l)}. Kebabs, tacos, gratinats i pizzes halal. Horari, telèfon ${l.telefono} i com arribar-hi.`)}>
+  <section class="cl"><Muro filas={6} semilla={id.length * 97} clase="muro--entra" /><div class="marco"><div class="cl__c negro"><h1 class="titulo">{ajustes.nombre} {en}</h1><Estado id={l.id} /><div class="botones"><a class="boton" href={`${rutas.carta[lang]}?local=${l.id}`}>{x('Pedir en este local', 'Demanar en aquest local')}</a><a class="boton boton--hueco" href={tel(l)}>{telUnido(l)}</a></div></div></div></section>
+  <Locales {lang} solo={l} />
+  {D && <figure class="cl__d"><img src={D.src} srcset={D.peq && `${D.peq} 760w, ${D.src} ${D.w}w`} sizes="100vw" width={D.w} height={D.h} alt={t(D.alt)} style={D.pos && `object-position:${D.pos}`} loading="lazy" /></figure>}
+  <CartaPrevia {lang} />
+  <section class="cl__o"><div class="marco"><p class="sub">{x('¿Ya has venido?', 'Ja has vingut?')} <a href={opinar(l)} rel="noopener">{x('Cuéntalo en Google', 'Explica-ho a Google')}</a>.</p>{otro && <p>{x('También estamos en', 'També som a')} <a href={rutas[`local-${otro.id}`][lang]}>{otro.nombre}</a>.</p>}</div></section>
+</Layout>
+<style>.cl { position: relative; overflow: clip; padding-block: clamp(3rem, 9vw, 8rem); } .cl .marco { position: relative; z-index: 1; } .cl__c { padding: clamp(1.5rem, 4vw, 3.5rem); display: grid; gap: 1.25rem; max-width: 58rem; } .cl h1 { font-size: clamp(2.75rem, 1.6rem + 5vw, 6.5rem); } .cl__c :global(.est) { font-size: var(--t-l); } .cl__d img { width: 100%; height: clamp(18rem, 46vw, 40rem); object-fit: cover;  } .cl__o { background: var(--ambar); padding-block: 3rem; } .cl__o .marco { display: grid; gap: .5rem; } .cl__o a { font-weight: 700; }</style>

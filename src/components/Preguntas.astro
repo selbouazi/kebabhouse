@@ -1,0 +1,7 @@
+---
+import { preguntas, texto, textos as T, type Lang } from '../lib/web'; const { lang } = Astro.props as { lang: Lang }, t = texto(lang);
+---
+<section class="pr" id="preguntas"><div class="marco pr__f"><h2 class="titulo">{t(T.preguntasTitulo)}</h2><div>{preguntas.map((q) => <details><summary>{t(q.p)}</summary><p>{t(q.r)}</p></details>)}</div></div></section>
+<style>
+  .pr { background: #fff; padding-block: var(--aire); } .pr__f { display: grid; gap: 2rem; } details { border-top: 2px solid var(--negro); } details:last-child { border-bottom: 2px solid var(--negro); } summary { display: flex; justify-content: space-between; align-items: center; gap: 1rem; min-height: 4rem; padding-block: .75rem; cursor: pointer; font: 750 1.25rem/1.15 var(--ft); font-stretch: 84%; list-style: none; } summary::-webkit-details-marker { display: none; } summary::after { content: '+'; font-size: 2rem; line-height: 1; color: var(--rojo); } [open] summary::after { content: '−'; } summary:hover { color: var(--rojo); } details p { padding-bottom: 1.5rem; max-width: 38rem; } @media (min-width: 60rem) { .pr__f { grid-template-columns: 5fr 7fr; gap: 4rem; } }
+</style>

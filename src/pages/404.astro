@@ -1,0 +1,5 @@
+---
+import Layout from '../layouts/Layout.astro'; import Muro from '../components/Muro.astro'; import { rutas } from '../lib/web';
+---
+<Layout lang="es" ruta="inicio" title="Esta página no está | Kebab House" description="Página no encontrada." noindex suelta><section class="no"><Muro filas={7} semilla={13} /><div class="marco"><div class="negro no__c"><h1 class="titulo">Aquí no hay nada en el fuego</h1><p>La página que buscas no existe o ha cambiado de sitio.</p><div class="botones"><a class="boton" href={rutas.carta.es}>Ver la carta</a><a class="boton boton--hueco" href="/">Ir al inicio</a></div></div></div></section></Layout>
+<style>.no { position: relative; padding-block: 7rem; overflow: clip; } .marco { position: relative; z-index: 1; } .no__c { padding: clamp(1.5rem, 4vw, 3.5rem); display: grid; gap: 1.25rem; max-width: 46rem; }</style>

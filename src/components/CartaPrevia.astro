@@ -1,0 +1,12 @@
+---
+import { carta, texto, textos as T, euros, rutas, type Lang, type Seccion } from '../lib/web'; const { lang } = Astro.props as { lang: Lang }, t = texto(lang), x = (a: string, b: string) => (lang === 'es' ? a : b);
+const min = (s: Seccion) => { const n = s.platos.flatMap((p) => p.tamanos?.map((q) => q.precio) ?? (p.precio != null ? [p.precio] : [])); return n.length ? Math.min(...n) : null; };
+---
+<section class="cp negro" id="carta"><div class="marco"><h2 class="titulo">{t(T.cartaTitulo)}</h2>
+  <ul>{carta.map((s) => { const m = min(s), f = [s.foto, ...s.platos.map((p) => p.foto)].filter(Boolean).slice(0, 3); return <li><a href={`${rutas.carta[lang]}#${s.id}`}><span class="cp__n">{t(s.nombre)}</span><span class="cp__d">{m != null ? <>{x('desde', 'des de')} <span class="precio">{euros(m)}</span></> : `${s.platos.length} ${x('platos', 'plats')}`}</span><span class="cp__f" aria-hidden="true">{f.map((q) => <img src={q!.src} width="420" height="300" alt="" loading="lazy" />)}</span></a></li>; })}</ul>
+</div></section>
+<style>
+  .cp { padding-block: var(--aire); } .cp .titulo { max-width: 11em; } .cp ul { margin-top: clamp(2rem, 4vw, 3.5rem); border-top: 2px solid var(--negro-3); } .cp li { border-bottom: 2px solid var(--negro-3); }
+  .cp a { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: .25rem 1.25rem; padding-block: 1.1rem; text-decoration: none; transition: background-color .2s, color .2s; } .cp__n { font: 750 clamp(1.5rem, 1.1rem + 2vw, 2.75rem)/1.02 var(--ft); font-stretch: 74%; } .cp__d { color: var(--gris-luz); white-space: nowrap; } .cp__d .precio { color: var(--ambar); } .cp__f { display: none; }
+  @media (min-width: 60rem) { .cp a { grid-template-columns: minmax(0, 1fr) 11rem auto; padding: .6rem 1.25rem; margin-inline: -1.25rem; min-height: 6.25rem; } .cp__f { display: flex; gap: .5rem; order: 1; width: 24rem; justify-content: flex-end; } .cp__f img { width: 7.5rem; height: 5.25rem; object-fit: cover; } .cp a:hover { background: var(--rojo); color: #fff; } .cp a:hover :is(.cp__d, .precio) { color: #fff; } }
+</style>

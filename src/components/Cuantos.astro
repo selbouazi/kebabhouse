@@ -1,0 +1,33 @@
+---
+import { ofertas, texto, textos as T, euros, carta, type Lang } from '../lib/web'; import { reparto, type Pieza } from '../lib/grupo'; const { lang } = Astro.props as { lang: Lang }, t = texto(lang), x = (a: string, b: string) => (lang === 'es' ? a : b);
+const O = ofertas.filter((o) => o.tipo && o.raciones), pizza = (carta.find((s) => s.id === 'pizzas')?.platos ?? []).filter((p) => p.precio).sort((a, b) => a.precio! - b.precio!)[0];
+const datos = { O: O.map((o) => ({ id: `oferta-${o.id}`, n: t(o.nombre), que: t(o.contenido), precio: o.precio, raciones: o.raciones, tipo: o.tipo, dias: o.dias, desde: o.desde, hasta: o.hasta })), pizza: pizza?.precio ? { id: pizza.id, n: `Pizza ${t(pizza.nombre).toLowerCase()}`, que: x('Suelta', 'Solta'), precio: pizza.precio, raciones: 1, suelta: true } : null };
+const base = reparto(datos.O.filter((o) => o.tipo === 'durum' && !o.dias?.length && !o.desde && !o.hasta) as Pieza[], 4), suma = base.reduce((n, b) => n + b.pieza.precio * b.veces, 0);
+---
+<section class="cu" id="cuantos"><div class="greca"></div><div class="marco cu__fila">
+  <div class="cu__pide"><h2 class="titulo">{t(T.cuantosTitulo)}</h2><p>{t(T.cuantosTexto)}</p>
+    <div class="cu__n"><button type="button" data-menos aria-label={x('Uno menos', 'Un menys')}>−</button><output data-n aria-live="polite">4</output><button type="button" data-mas aria-label={x('Uno más', 'Un més')}>+</button></div>
+    <fieldset><legend class="oculto">{x('Qué os apetece', 'Què us ve de gust')}</legend><div class="fichas">{[['durum', x('Dürum para cada uno', 'Dürum per a cadascú')], ['pizza', x('Pizza para cada dos', 'Pizza per a cada dos')]].map(([v, n], i) => <label class="ficha"><input type="radio" name="tipo" value={v} checked={!i} /><span>{n}</span></label>)}</div></fieldset>
+  </div>
+  <div class="cu__res claro"><ul data-lista>{base.map(({ pieza: p, veces }) => <li><b>{veces > 1 ? `${veces} × ${p.n}` : p.n}</b><span class="precio">{euros(p.precio * veces)}</span><small>{p.que}</small></li>)}</ul>
+    <p class="cu__tot"><span>Total</span><span class="precio" data-total>{euros(suma)}</span></p><p class="cu__cada" data-cada></p><button type="button" class="boton" data-pide>{x('Añadir al pedido', 'Afegir a la comanda')}</button></div>
+</div><div class="greca"></div><script type="application/json" data-datos is:inline set:html={JSON.stringify(datos).replace(/</g, '\\u003c')} /></section>
+<script>
+  import { reparto, type Pieza } from '../lib/grupo'; import { ahora } from '../lib/horario'; import { euros, h, x } from '../scripts/datos';
+  const s = document.getElementById('cuantos')!, D = JSON.parse(s.querySelector('[data-datos]')!.textContent!), q = <T extends HTMLElement>(a: string) => s.querySelector<T>(a)!; let n = 4, sale: ReturnType<typeof reparto> = [];
+  const hoy = ahora(), dia = ['lunes', 'martes', 'miercoles', 'jueves', 'viernes', 'sabado', 'domingo'][hoy.d], O = D.O.filter((o: any) => (!o.dias?.length || o.dias.includes(dia)) && (!o.desde || hoy.iso >= o.desde) && (!o.hasta || hoy.iso <= o.hasta));
+  function pinta() {
+    const tipo = q<HTMLInputElement>('input:checked').value, piezas: Pieza[] = O.filter((o: any) => o.tipo === tipo); if (tipo === 'pizza' && D.pizza) piezas.push(D.pizza);
+    sale = reparto(piezas, tipo === 'pizza' ? Math.ceil(n / 2) : n); const total = sale.reduce((a, r) => a + r.pieza.precio * r.veces, 0);
+    q('[data-n]').textContent = String(n); q('[data-lista]').replaceChildren(...sale.map(({ pieza: p, veces }) => h('li', {}, h('b', {}, veces > 1 ? `${veces} × ${p.n}` : p.n), h('span', { class: 'precio' }, euros(p.precio * veces)), h('small', {}, p.que))));
+    q('[data-total]').textContent = euros(total); q('[data-cada]').textContent = `${euros(total / n)} ${x('por persona', 'per persona')}`; q<HTMLButtonElement>('[data-pide]').disabled = !sale.length;
+  }
+  q('[data-menos]').addEventListener('click', () => { n = Math.max(2, n - 1); pinta(); }); q('[data-mas]').addEventListener('click', () => { n = Math.min(24, n + 1); pinta(); }); s.addEventListener('change', pinta);
+  q('[data-pide]').addEventListener('click', () => document.dispatchEvent(new CustomEvent('kh-mete', { detail: sale.map((r) => ({ id: r.pieza.id, q: r.veces })) }))); pinta();
+</script>
+<style>
+  .cu { background: #fff; } .cu__fila { display: grid; gap: 2.5rem; padding-block: var(--aire); grid-template-columns: minmax(0, 1fr); } .cu__pide { display: grid; gap: 1.25rem; justify-items: start; } .cu__pide > p { font-size: var(--t-l); max-width: 28em; }
+  .cu__n { display: flex; align-items: center; gap: clamp(.75rem, 2vw, 2rem); } .cu__n button { width: 4rem; height: 4rem; background: var(--negro); color: var(--luz); font: 800 2rem/1 var(--ft); } .cu__n button:hover { background: var(--rojo); color: #fff; } .cu__n output { font: 900 clamp(8rem, 5rem + 13vw, 17rem)/.78 var(--ft); font-stretch: 70%; min-width: 1.15em; text-align: center; color: var(--rojo); font-variant-numeric: tabular-nums; letter-spacing: -.03em; }
+  .cu__res { background: var(--ambar); padding: clamp(1.5rem, 3vw, 2.75rem); display: grid; align-content: start; gap: 1rem; } .cu__res :global(li) { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .2rem 1rem; padding-block: 1rem; border-bottom: 2px solid var(--negro); align-items: baseline; } .cu__res :global(li b) { font: 750 1.375rem/1.1 var(--ft); font-stretch: 82%; } .cu__res :global(small) { font-size: 1rem; grid-column: 1 / -1; } .cu__tot { display: flex; justify-content: space-between; align-items: baseline; font-weight: 700; } .cu__tot .precio { font-size: clamp(2.25rem, 4vw, 3.5rem); } .cu__cada { text-align: right; margin-top: -.75rem; } .cu__res .boton { width: 100%; }
+  @media (min-width: 60rem) { .cu__fila { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: center; gap: 4rem; } .cu__res { min-height: 27rem; align-content: space-between; } }
+</style>

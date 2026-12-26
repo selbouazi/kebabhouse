@@ -1,0 +1,29 @@
+---
+import Muro from './Muro.astro'; import Rotulo from './Rotulo.astro'; import Estado from './Estado.astro';
+import { ajustes, fotos, locales, rutas, texto, textos as T, type Lang } from '../lib/web'; const { lang } = Astro.props as { lang: Lang }, t = texto(lang), F = fotos.portada, x = (a: string, b: string) => (lang === 'es' ? a : b);
+---
+<section class="port">
+  <Muro filas={11} semilla={41} clase="muro--entra" />
+  <div class="marco port__casa">
+    <h1 class="port__rot negro"><span class="oculto">{ajustes.nombre}</span><span class="una" aria-hidden="true"><Rotulo luz /></span><span class="dos" aria-hidden="true"><Rotulo luz dos /></span></h1>
+    <div class="port__info negro"><p class="port__txt">{t(T.portadaTexto)}</p><a class="boton" href={rutas.carta[lang]}>{t(T.boton)}</a></div>
+    <div class="port__vent negro" role="group" aria-label={x('Elige tu local', 'Tria el teu local')}>
+      {locales.map((l) => <button type="button" data-elige={l.id} aria-pressed="false"><span class="sub">{l.nombre}</span><Estado id={l.id} /><span class="port__sel"><span class="si">{x('Tu local', 'El teu local')}</span><span class="no">{x('Elegir este', 'Tria aquest')}</span></span></button>)}
+    </div>
+    <img class="port__plato" src={F.src} srcset={F.peq && `${F.peq} 560w, ${F.src} ${F.w}w`} sizes="(max-width: 63.99rem) 80vw, 44vw" width={F.w} height={F.h} alt={t(F.alt)} fetchpriority="high" />
+  </div>
+</section>
+<style>
+  .port { position: relative; overflow: clip; background: var(--naranja); } .port__casa { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1fr); padding-block: 1.75rem 0; min-height: calc(100svh - var(--cab) - var(--barra)); align-content: start; }
+  .port__rot { font-size: min(27vw, 11rem); padding: .2em .16em .16em; line-height: .8; } .port__rot .una { display: none; } .port__rot :global(.dos .rot) { display: block; line-height: .84; } .port__rot :global(.dos svg) { display: inline-block; height: .74em; vertical-align: -.02em; margin-left: .06em; }
+  .port__info { padding: 0 1.25rem 1.5rem; display: grid; gap: 1.1rem; justify-items: start; } .port__txt { font: 650 var(--t-l)/1.25 var(--ft); font-stretch: 88%; max-width: 24em; }
+  .port__vent { display: grid; grid-template-columns: 1fr 1fr; gap: var(--junta); border-top: var(--junta) solid var(--negro-3); }
+  .port__vent button { position: relative; text-align: left; padding: 1rem 1.25rem; display: grid; gap: .15rem; align-content: start; background: linear-gradient(170deg, var(--negro-2), var(--negro)); } .port__vent button[aria-pressed='true'] { background: var(--ambar); color: var(--negro); --foco: var(--negro); } .port__vent button:focus-visible { outline-offset: -5px; } .port__sel { font-weight: 700; text-decoration: underline; text-underline-offset: .2em; margin-top: .35rem; } .port__vent [aria-pressed='true'] .no, .port__vent [aria-pressed='false'] .si { display: none; } .port__vent [aria-pressed='true'] .port__sel { text-decoration: none; } @media (hover: hover) { .port__vent button[aria-pressed='false']:hover { background: var(--negro-3); } }
+  .port__plato { width: 88%; justify-self: end; margin: -1rem -9% -12% 0; filter: drop-shadow(0 1.25rem 1.25rem rgb(40 10 0 / .45)); }
+  @media (min-width: 64rem) {
+    .port__casa { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); padding-top: clamp(1.5rem, 4vh, 3rem); height: calc(100svh - var(--cab)); min-height: 38rem; max-height: 62rem; } .port__rot { grid-column: 1 / -1; font-size: min(15.2vw, 14.6rem, 33vh); padding: .17em .14em .13em; } .port__rot .una { display: block; } .port__rot .dos { display: none; }
+    .port__info { grid-column: 1; padding: 0 2rem 1.75rem; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 2rem; } .port__vent { grid-column: 1; } .port__vent button { padding: 1.35rem 2rem 1.5rem; }
+    .port__plato { grid-column: 2; grid-row: 2 / span 3; width: min(47vw, 45rem, 82vh); max-width: none; margin: -3.5vw 0 0 0; justify-self: center; align-self: start; }
+  }
+  @media (prefers-reduced-motion: no-preference) { @supports (animation-timeline: scroll()) { .port__plato { animation: rueda linear both; animation-timeline: scroll(); animation-range: 0 100vh; } @keyframes rueda { to { transform: rotate(38deg); } } } }
+</style>

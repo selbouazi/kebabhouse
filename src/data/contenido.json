@@ -1,0 +1,1479 @@
+{
+ "ajustes": {
+  "nombre": "Kebab House",
+  "ambiente": "auto",
+  "colores": {
+   "negro": "#15100e",
+   "rojo": "#d42a17",
+   "naranja": "#f28a35",
+   "teja": "#d2572e",
+   "salmon": "#f07f58",
+   "ambar": "#f7ad4f",
+   "ladrillo": "#a83a20",
+   "tabaco": "#6d2f1b"
+  },
+  "secciones": [
+   "platos",
+   "cuantos",
+   "carta",
+   "locales",
+   "opiniones",
+   "preguntas"
+  ],
+  "seo": {
+   "titulo": {
+    "es": "Kebab House | Kebab, tacos y pizza halal en El Vendrell y Cunit",
+    "ca": "Kebab House | Kebab, tacos i pizza halal al Vendrell i Cunit"
+   },
+   "texto": {
+    "es": "Kebabs, tacos, gratinados y pizzas halal en El Vendrell y Cunit. Mira la carta con precios, monta tu pedido y ven a recogerlo. Abierto de 12 a 24 h.",
+    "ca": "Kebabs, tacos, gratinats i pizzes halal al Vendrell i Cunit. Mira la carta amb preus, munta la comanda i vine a recollir-la. Obert de 12 a 24 h."
+   }
+  },
+  "redes": {
+   "instagram": "kebab_house_restarunt",
+   "tiktok": "kebab.house720",
+   "facebook": "",
+   "youtube": "",
+   "x": ""
+  },
+  "legal": {
+   "titular": "",
+   "nif": "",
+   "domicilio": "",
+   "email": ""
+  }
+ },
+ "textos": {
+  "portadaTexto": {
+   "es": "Kebab, tacos y gratinados halal en El Vendrell y en Cunit.",
+   "ca": "Kebab, tacos i gratinats halal al Vendrell i a Cunit."
+  },
+  "boton": {
+   "es": "Ver la carta y pedir",
+   "ca": "Veure la carta i demanar"
+  },
+  "platosTitulo": {
+   "es": "Lo que sale del horno y de la plancha",
+   "ca": "El que surt del forn i de la planxa"
+  },
+  "cuantosTitulo": {
+   "es": "¿Cuántos sois?",
+   "ca": "Quants sou?"
+  },
+  "cuantosTexto": {
+   "es": "Dinos cuántos coméis y te decimos qué ofertas os salen mejor.",
+   "ca": "Digue’ns quants mengeu i et diem quines ofertes us surten millor."
+  },
+  "cartaTitulo": {
+   "es": "La carta entera",
+   "ca": "La carta sencera"
+  },
+  "localesTitulo": {
+   "es": "Dos casas, la misma mano",
+   "ca": "Dues cases, la mateixa mà"
+  },
+  "opinionesTitulo": {
+   "es": "Lo dicen quienes ya han venido",
+   "ca": "Ho diuen els que ja han vingut"
+  },
+  "preguntasTitulo": {
+   "es": "Antes de venir",
+   "ca": "Abans de venir"
+  },
+  "pieLema": {
+   "es": "¿Hay hambre?",
+   "ca": "Hi ha gana?"
+  }
+ },
+ "fotos": {
+  "portada": {
+   "src": "/img/plato-kebab.webp",
+   "peq": "/img/plato-kebab-m.webp",
+   "w": 1000,
+   "h": 944,
+   "alt": {
+    "es": "Plato kebab con carne, patatas y ensalada visto desde arriba",
+    "ca": "Plat kebab amb carn, patates i amanida vist des de dalt"
+   }
+  }
+ },
+ "aviso": {
+  "activo": false,
+  "texto": {
+   "es": "",
+   "ca": ""
+  },
+  "desde": "",
+  "hasta": ""
+ },
+ "pedido": {
+  "activo": true,
+  "carnes": [
+   {
+    "es": "Pollo",
+    "ca": "Pollastre"
+   },
+   {
+    "es": "Ternera",
+    "ca": "Vedella"
+   },
+   {
+    "es": "Mixto",
+    "ca": "Mixt"
+   }
+  ],
+  "salsas": [],
+  "nota": {
+   "es": "Al llegar tu pedido te confirmamos la hora y el total.",
+   "ca": "En rebre la comanda et confirmem l’hora i el total."
+  }
+ },
+ "carta": [
+  {
+   "id": "kebabs",
+   "nombre": {
+    "es": "Kebabs, tacos y gratinados",
+    "ca": "Kebabs, tacos i gratinats"
+   },
+   "corto": {
+    "es": "Kebabs y tacos",
+    "ca": "Kebabs i tacos"
+   },
+   "platos": [
+    {
+     "id": "doner",
+     "nombre": {
+      "es": "Döner",
+      "ca": "Döner"
+     },
+     "precio": null,
+     "carne": true
+    },
+    {
+     "id": "durum",
+     "nombre": {
+      "es": "Dürum",
+      "ca": "Dürum"
+     },
+     "precio": null,
+     "foto": {
+      "src": "/img/carta/f-durum.webp",
+      "w": 420,
+      "h": 300
+     },
+     "carne": true
+    },
+    {
+     "id": "taco",
+     "nombre": {
+      "es": "Taco especial",
+      "ca": "Taco especial"
+     },
+     "precio": null,
+     "foto": {
+      "src": "/img/carta/f-taco.webp",
+      "w": 420,
+      "h": 300
+     },
+     "carne": true
+    },
+    {
+     "id": "durum-gratinado",
+     "nombre": {
+      "es": "Dürum gratinado",
+      "ca": "Dürum gratinat"
+     },
+     "precio": null,
+     "foto": {
+      "src": "/img/carta/f-durum-gratinado.webp",
+      "w": 420,
+      "h": 300
+     },
+     "carne": true
+    },
+    {
+     "id": "plato-gratinado",
+     "nombre": {
+      "es": "Plato gratinado",
+      "ca": "Plat gratinat"
+     },
+     "precio": null,
+     "foto": {
+      "src": "/img/carta/f-gratinado.webp",
+      "w": 420,
+      "h": 300
+     },
+     "carne": true
+    },
+    {
+     "id": "hamburguesa",
+     "nombre": {
+      "es": "Hamburguesa especial",
+      "ca": "Hamburguesa especial"
+     },
+     "precio": null
+    }
+   ]
+  },
+  {
+   "id": "platos",
+   "nombre": {
+    "es": "Platos combinados",
+    "ca": "Plats combinats"
+   },
+   "corto": {
+    "es": "Platos",
+    "ca": "Plats"
+   },
+   "platos": [
+    {
+     "id": "plato-kebab",
+     "nombre": {
+      "es": "Plato kebab",
+      "ca": "Plat kebab"
+     },
+     "precio": 8.5,
+     "descripcion": {
+      "es": "Carne, patatas y ensalada",
+      "ca": "Carn, patates i amanida"
+     },
+     "menu": {
+      "precio": 1.99,
+      "que": {
+       "es": "Bebida",
+       "ca": "Beguda"
+      }
+     },
+     "foto": {
+      "src": "/img/carta/p-kebab.webp",
+      "w": 420,
+      "h": 300
+     },
+     "carne": true
+    },
+    {
+     "id": "plato-xxl",
+     "nombre": {
+      "es": "Plato kebab XXL",
+      "ca": "Plat kebab XXL"
+     },
+     "precio": 10.9,
+     "descripcion": {
+      "es": "El de siempre, para mucha hambre",
+      "ca": "El de sempre, per a molta gana"
+     },
+     "menu": {
+      "precio": 1.99,
+      "que": {
+       "es": "Bebida",
+       "ca": "Beguda"
+      }
+     },
+     "foto": {
+      "src": "/img/carta/p-xxl.webp",
+      "w": 420,
+      "h": 300
+     },
+     "carne": true
+    },
+    {
+     "id": "patatas-carne",
+     "nombre": {
+      "es": "Patatas con carne",
+      "ca": "Patates amb carn"
+     },
+     "precio": null,
+     "tamanos": [
+      {
+       "nombre": {
+        "es": "Pequeña",
+        "ca": "Petita"
+       },
+       "precio": 4.9
+      },
+      {
+       "nombre": {
+        "es": "Grande",
+        "ca": "Gran"
+       },
+       "precio": 8.5
+      }
+     ],
+     "menu": {
+      "precio": 1.99,
+      "que": {
+       "es": "Bebida",
+       "ca": "Beguda"
+      }
+     },
+     "foto": {
+      "src": "/img/carta/p-patatas-carne.webp",
+      "w": 420,
+      "h": 300
+     },
+     "carne": true
+    },
+    {
+     "id": "pechuga",
+     "nombre": {
+      "es": "Plato pechuga de pollo",
+      "ca": "Plat pit de pollastre"
+     },
+     "precio": 12.5,
+     "menu": {
+      "precio": 1.99,
+      "que": {
+       "es": "Bebida",
+       "ca": "Beguda"
+      }
+     },
+     "foto": {
+      "src": "/img/carta/p-pechuga.webp",
+      "w": 420,
+      "h": 300
+     }
+    },
+    {
+     "id": "p-seekh",
+     "nombre": {
+      "es": "Plato seekh kebab",
+      "ca": "Plat seekh kebab"
+     },
+     "precio": 8.9,
+     "menu": {
+      "precio": 1.99,
+      "que": {
+       "es": "Bebida",
+       "ca": "Beguda"
+      }
+     },
+     "foto": {
+      "src": "/img/carta/p-seekh.webp",
+      "w": 420,
+      "h": 300
+     }
+    },
+    {
+     "id": "p-tikka",
+     "nombre": {
+      "es": "Plato tikka boti",
+      "ca": "Plat tikka boti"
+     },
+     "precio": 8.9,
+     "menu": {
+      "precio": 1.99,
+      "que": {
+       "es": "Bebida",
+       "ca": "Beguda"
+      }
+     },
+     "foto": {
+      "src": "/img/carta/p-tikka.webp",
+      "w": 420,
+      "h": 300
+     }
+    },
+    {
+     "id": "p-alitas",
+     "nombre": {
+      "es": "Plato alitas de pollo",
+      "ca": "Plat aletes de pollastre"
+     },
+     "precio": 8.5,
+     "menu": {
+      "precio": 1.99,
+      "que": {
+       "es": "Bebida",
+       "ca": "Beguda"
+      }
+     },
+     "foto": {
+      "src": "/img/carta/p-alitas.webp",
+      "w": 420,
+      "h": 300
+     }
+    },
+    {
+     "id": "p-nuggets",
+     "nombre": {
+      "es": "Plato nuggets de pollo",
+      "ca": "Plat nuggets de pollastre"
+     },
+     "precio": 8.5,
+     "menu": {
+      "precio": 1.99,
+      "que": {
+       "es": "Bebida",
+       "ca": "Beguda"
+      }
+     },
+     "foto": {
+      "src": "/img/carta/p-nuggets.webp",
+      "w": 420,
+      "h": 300
+     }
+    },
+    {
+     "id": "p-popcorn",
+     "nombre": {
+      "es": "Plato pop corn de pollo",
+      "ca": "Plat pop corn de pollastre"
+     },
+     "precio": 8.5,
+     "menu": {
+      "precio": 1.99,
+      "que": {
+       "es": "Bebida",
+       "ca": "Beguda"
+      }
+     },
+     "foto": {
+      "src": "/img/carta/p-popcorn.webp",
+      "w": 420,
+      "h": 300
+     }
+    },
+    {
+     "id": "p-finger",
+     "nombre": {
+      "es": "Plato finger de pollo",
+      "ca": "Plat finger de pollastre"
+     },
+     "precio": 8.5,
+     "menu": {
+      "precio": 1.99,
+      "que": {
+       "es": "Bebida",
+       "ca": "Beguda"
+      }
+     },
+     "foto": {
+      "src": "/img/carta/p-finger.webp",
+      "w": 420,
+      "h": 300
+     }
+    },
+    {
+     "id": "p-samosas",
+     "nombre": {
+      "es": "Plato samosas de pollo",
+      "ca": "Plat samoses de pollastre"
+     },
+     "precio": 8.5,
+     "menu": {
+      "precio": 1.99,
+      "que": {
+       "es": "Bebida",
+       "ca": "Beguda"
+      }
+     },
+     "foto": {
+      "src": "/img/carta/p-samosas.webp",
+      "w": 420,
+      "h": 300
+     }
+    },
+    {
+     "id": "p-pakora",
+     "nombre": {
+      "es": "Plato pollo pakora",
+      "ca": "Plat pollastre pakora"
+     },
+     "precio": 8.5,
+     "menu": {
+      "precio": 1.99,
+      "que": {
+       "es": "Bebida",
+       "ca": "Beguda"
+      }
+     },
+     "foto": {
+      "src": "/img/carta/p-pakora.webp",
+      "w": 420,
+      "h": 300
+     }
+    },
+    {
+     "id": "p-primavera",
+     "nombre": {
+      "es": "Plato rollo de primavera",
+      "ca": "Plat rotlle de primavera"
+     },
+     "precio": 8.5,
+     "menu": {
+      "precio": 1.99,
+      "que": {
+       "es": "Bebida",
+       "ca": "Beguda"
+      }
+     },
+     "foto": {
+      "src": "/img/carta/p-primavera.webp",
+      "w": 420,
+      "h": 300
+     }
+    },
+    {
+     "id": "p-calamares",
+     "nombre": {
+      "es": "Plato calamares",
+      "ca": "Plat calamars"
+     },
+     "precio": 8.5,
+     "menu": {
+      "precio": 1.99,
+      "que": {
+       "es": "Bebida",
+       "ca": "Beguda"
+      }
+     },
+     "foto": {
+      "src": "/img/carta/p-calamares.webp",
+      "w": 420,
+      "h": 300
+     }
+    }
+   ]
+  },
+  {
+   "id": "pizzas",
+   "nombre": {
+    "es": "Pizzas",
+    "ca": "Pizzes"
+   },
+   "corto": {
+    "es": "Pizzas",
+    "ca": "Pizzes"
+   },
+   "foto": {
+    "src": "/img/carta/pizza.webp",
+    "w": 420,
+    "h": 300
+   },
+   "platos": [
+    {
+     "id": "pizza-especial",
+     "nombre": {
+      "es": "Especial",
+      "ca": "Especial"
+     },
+     "precio": 12.99,
+     "descripcion": {
+      "es": "Carne de kebab, pincho de pollo, carne picada, salsa de tomate y queso",
+      "ca": "Carn de kebab, pinxo de pollastre, carn picada, salsa de tomàquet i formatge"
+     }
+    },
+    {
+     "id": "pizza-margarita",
+     "nombre": {
+      "es": "Margarita",
+      "ca": "Margarita"
+     },
+     "precio": 10.99,
+     "descripcion": {
+      "es": "Queso, salsa de tomate y orégano",
+      "ca": "Formatge, salsa de tomàquet i orenga"
+     },
+     "vegetal": true
+    },
+    {
+     "id": "pizza-cuatro-quesos",
+     "nombre": {
+      "es": "Cuatro quesos",
+      "ca": "Quatre formatges"
+     },
+     "precio": 10.99,
+     "descripcion": {
+      "es": "Salsa de tomate, cuatro quesos y orégano",
+      "ca": "Salsa de tomàquet, quatre formatges i orenga"
+     },
+     "vegetal": true
+    },
+    {
+     "id": "pizza-tono",
+     "nombre": {
+      "es": "Tono",
+      "ca": "Tono"
+     },
+     "precio": 10.99,
+     "descripcion": {
+      "es": "Queso, salsa de tomate, atún, cebolla, aceitunas y orégano",
+      "ca": "Formatge, salsa de tomàquet, tonyina, ceba, olives i orenga"
+     }
+    },
+    {
+     "id": "pizza-kebab",
+     "nombre": {
+      "es": "Kebab",
+      "ca": "Kebab"
+     },
+     "precio": 10.99,
+     "descripcion": {
+      "es": "Queso, salsa de tomate, carne de kebab y orégano",
+      "ca": "Formatge, salsa de tomàquet, carn de kebab i orenga"
+     },
+     "carne": true
+    },
+    {
+     "id": "pizza-estaciones",
+     "nombre": {
+      "es": "Estaciones",
+      "ca": "Estacions"
+     },
+     "precio": 10.99,
+     "descripcion": {
+      "es": "Queso, salsa de tomate, pollo, cebolla, oliva, maíz y orégano",
+      "ca": "Formatge, salsa de tomàquet, pollastre, ceba, oliva, blat de moro i orenga"
+     }
+    },
+    {
+     "id": "pizza-barbacoa",
+     "nombre": {
+      "es": "Barbacoa",
+      "ca": "Barbacoa"
+     },
+     "precio": 10.99,
+     "descripcion": {
+      "es": "Queso, salsa barbacoa, carne de ternera y orégano",
+      "ca": "Formatge, salsa barbacoa, carn de vedella i orenga"
+     }
+    },
+    {
+     "id": "pizza-vegetariana",
+     "nombre": {
+      "es": "Vegetariana",
+      "ca": "Vegetariana"
+     },
+     "precio": 10.99,
+     "descripcion": {
+      "es": "Queso, salsa de tomate, pimiento rojo y verde, champiñones, cebolla, maíz, aceitunas y orégano",
+      "ca": "Formatge, salsa de tomàquet, pebrot vermell i verd, xampinyons, ceba, blat de moro, olives i orenga"
+     },
+     "vegetal": true
+    },
+    {
+     "id": "pizza-a-tu-gusto",
+     "nombre": {
+      "es": "A tu gusto",
+      "ca": "Al teu gust"
+     },
+     "precio": 10.99,
+     "descripcion": {
+      "es": "Queso, tomate y tres ingredientes a elegir",
+      "ca": "Formatge, tomàquet i tres ingredients a triar"
+     }
+    },
+    {
+     "id": "pizza-hawai",
+     "nombre": {
+      "es": "Hawái",
+      "ca": "Hawaii"
+     },
+     "precio": 10.99,
+     "descripcion": {
+      "es": "Queso, salsa de tomate, mortadela y piña",
+      "ca": "Formatge, salsa de tomàquet, mortadel·la i pinya"
+     }
+    },
+    {
+     "id": "pizza-pepperoni",
+     "nombre": {
+      "es": "Pepperoni",
+      "ca": "Pepperoni"
+     },
+     "precio": 10.99,
+     "descripcion": {
+      "es": "Queso, salsa de tomate, salami y orégano",
+      "ca": "Formatge, salsa de tomàquet, salami i orenga"
+     }
+    }
+   ]
+  },
+  {
+   "id": "entrantes",
+   "nombre": {
+    "es": "Entrantes y tapas",
+    "ca": "Entrants i tapes"
+   },
+   "corto": {
+    "es": "Entrantes",
+    "ca": "Entrants"
+   },
+   "platos": [
+    {
+     "id": "nuggets",
+     "nombre": {
+      "es": "Nuggets de pollo",
+      "ca": "Nuggets de pollastre"
+     },
+     "precio": 4.99,
+     "descripcion": {
+      "es": "6 unidades",
+      "ca": "6 unitats"
+     },
+     "foto": {
+      "src": "/img/carta/nuggets.webp",
+      "w": 420,
+      "h": 300
+     }
+    },
+    {
+     "id": "alitas",
+     "nombre": {
+      "es": "Alitas de pollo",
+      "ca": "Aletes de pollastre"
+     },
+     "precio": 4.99,
+     "descripcion": {
+      "es": "6 unidades",
+      "ca": "6 unitats"
+     },
+     "foto": {
+      "src": "/img/carta/alitas.webp",
+      "w": 420,
+      "h": 300
+     }
+    },
+    {
+     "id": "calamares",
+     "nombre": {
+      "es": "Calamares",
+      "ca": "Calamars"
+     },
+     "precio": 4.99,
+     "descripcion": {
+      "es": "6 unidades",
+      "ca": "6 unitats"
+     },
+     "foto": {
+      "src": "/img/carta/calamares.webp",
+      "w": 420,
+      "h": 300
+     }
+    },
+    {
+     "id": "popcorn",
+     "nombre": {
+      "es": "Pop corn de pollo",
+      "ca": "Pop corn de pollastre"
+     },
+     "precio": 4.99,
+     "descripcion": {
+      "es": "12 unidades",
+      "ca": "12 unitats"
+     },
+     "foto": {
+      "src": "/img/carta/popcorn.webp",
+      "w": 420,
+      "h": 300
+     }
+    },
+    {
+     "id": "samosas",
+     "nombre": {
+      "es": "Samosas de pollo",
+      "ca": "Samoses de pollastre"
+     },
+     "precio": 4.99,
+     "descripcion": {
+      "es": "3 unidades",
+      "ca": "3 unitats"
+     },
+     "foto": {
+      "src": "/img/carta/samosas.webp",
+      "w": 420,
+      "h": 300
+     },
+     "sugerir": true
+    },
+    {
+     "id": "primavera",
+     "nombre": {
+      "es": "Rollo de primavera",
+      "ca": "Rotlle de primavera"
+     },
+     "precio": 4.99,
+     "descripcion": {
+      "es": "4 unidades",
+      "ca": "4 unitats"
+     },
+     "foto": {
+      "src": "/img/carta/primavera.webp",
+      "w": 420,
+      "h": 300
+     }
+    },
+    {
+     "id": "finger-queso",
+     "nombre": {
+      "es": "Finger de queso",
+      "ca": "Finger de formatge"
+     },
+     "precio": 4.99,
+     "descripcion": {
+      "es": "5 unidades",
+      "ca": "5 unitats"
+     },
+     "foto": {
+      "src": "/img/carta/finger-queso.webp",
+      "w": 420,
+      "h": 300
+     }
+    },
+    {
+     "id": "finger-pollo",
+     "nombre": {
+      "es": "Finger de pollo",
+      "ca": "Finger de pollastre"
+     },
+     "precio": 4.99,
+     "descripcion": {
+      "es": "5 unidades",
+      "ca": "5 unitats"
+     },
+     "foto": {
+      "src": "/img/carta/finger-pollo.webp",
+      "w": 420,
+      "h": 300
+     }
+    },
+    {
+     "id": "pakora",
+     "nombre": {
+      "es": "Pollo pakora",
+      "ca": "Pollastre pakora"
+     },
+     "precio": 4.99,
+     "foto": {
+      "src": "/img/carta/pakora.webp",
+      "w": 420,
+      "h": 300
+     }
+    },
+    {
+     "id": "falafel",
+     "nombre": {
+      "es": "Falafel",
+      "ca": "Falafel"
+     },
+     "precio": 4.99,
+     "descripcion": {
+      "es": "5 unidades",
+      "ca": "5 unitats"
+     },
+     "foto": {
+      "src": "/img/carta/falafel.webp",
+      "w": 420,
+      "h": 300
+     },
+     "vegetal": true
+    },
+    {
+     "id": "boquerones",
+     "nombre": {
+      "es": "Boquerones en vinagre",
+      "ca": "Seitons en vinagre"
+     },
+     "precio": 4.99,
+     "foto": {
+      "src": "/img/carta/boquerones.webp",
+      "w": 420,
+      "h": 300
+     }
+    },
+    {
+     "id": "kebab-box",
+     "nombre": {
+      "es": "Kebab box",
+      "ca": "Kebab box"
+     },
+     "precio": null,
+     "tamanos": [
+      {
+       "nombre": {
+        "es": "Pequeña",
+        "ca": "Petita"
+       },
+       "precio": 3.99
+      },
+      {
+       "nombre": {
+        "es": "Grande",
+        "ca": "Gran"
+       },
+       "precio": 5.99
+      }
+     ],
+     "foto": {
+      "src": "/img/carta/kebab-box.webp",
+      "w": 420,
+      "h": 300
+     },
+     "carne": true
+    },
+    {
+     "id": "box-especial",
+     "nombre": {
+      "es": "Box especial",
+      "ca": "Box especial"
+     },
+     "precio": 7.5,
+     "descripcion": {
+      "es": "3 nuggets, 2 alitas, 3 calamares y patatas",
+      "ca": "3 nuggets, 2 aletes, 3 calamars i patates"
+     },
+     "foto": {
+      "src": "/img/carta/box-especial.webp",
+      "w": 420,
+      "h": 300
+     }
+    }
+   ]
+  },
+  {
+   "id": "patatas",
+   "nombre": {
+    "es": "Patatas y ensaladas",
+    "ca": "Patates i amanides"
+   },
+   "corto": {
+    "es": "Patatas",
+    "ca": "Patates"
+   },
+   "platos": [
+    {
+     "id": "fritas",
+     "nombre": {
+      "es": "Patatas fritas",
+      "ca": "Patates fregides"
+     },
+     "precio": null,
+     "tamanos": [
+      {
+       "nombre": {
+        "es": "Pequeña",
+        "ca": "Petita"
+       },
+       "precio": 2.9
+      },
+      {
+       "nombre": {
+        "es": "Grande",
+        "ca": "Gran"
+       },
+       "precio": 3.9
+      }
+     ],
+     "foto": {
+      "src": "/img/carta/fritas.webp",
+      "w": 420,
+      "h": 300
+     },
+     "vegetal": true,
+     "sugerir": true
+    },
+    {
+     "id": "bravas",
+     "nombre": {
+      "es": "Patatas bravas",
+      "ca": "Patates braves"
+     },
+     "precio": 4.5,
+     "foto": {
+      "src": "/img/carta/bravas.webp",
+      "w": 420,
+      "h": 300
+     },
+     "vegetal": true,
+     "sugerir": true
+    },
+    {
+     "id": "deluxe",
+     "nombre": {
+      "es": "Patatas deluxe",
+      "ca": "Patates deluxe"
+     },
+     "precio": 4.5,
+     "foto": {
+      "src": "/img/carta/deluxe.webp",
+      "w": 420,
+      "h": 300
+     },
+     "vegetal": true
+    },
+    {
+     "id": "gratinadas",
+     "nombre": {
+      "es": "Patatas gratinadas",
+      "ca": "Patates gratinades"
+     },
+     "precio": 5.99,
+     "foto": {
+      "src": "/img/carta/gratinadas.webp",
+      "w": 420,
+      "h": 300
+     }
+    },
+    {
+     "id": "ens-atun",
+     "nombre": {
+      "es": "Ensalada de atún",
+      "ca": "Amanida de tonyina"
+     },
+     "precio": null
+    },
+    {
+     "id": "ens-mozzarella",
+     "nombre": {
+      "es": "Ensalada de mozzarella",
+      "ca": "Amanida de mozzarella"
+     },
+     "precio": null,
+     "vegetal": true
+    },
+    {
+     "id": "ens-mixta",
+     "nombre": {
+      "es": "Ensalada mixta",
+      "ca": "Amanida mixta"
+     },
+     "precio": null
+    }
+   ]
+  },
+  {
+   "id": "falafel",
+   "nombre": {
+    "es": "Con falafel",
+    "ca": "Amb falafel"
+   },
+   "corto": {
+    "es": "Falafel",
+    "ca": "Falafel"
+   },
+   "platos": [
+    {
+     "id": "doner-falafel",
+     "nombre": {
+      "es": "Döner de falafel",
+      "ca": "Döner de falafel"
+     },
+     "precio": 5,
+     "menu": {
+      "precio": 3,
+      "que": {
+       "es": "Patatas y bebida",
+       "ca": "Patates i beguda"
+      }
+     },
+     "foto": {
+      "src": "/img/carta/doner-falafel.webp",
+      "w": 420,
+      "h": 300
+     },
+     "vegetal": true
+    },
+    {
+     "id": "durum-falafel",
+     "nombre": {
+      "es": "Dürum de falafel",
+      "ca": "Dürum de falafel"
+     },
+     "precio": 5.5,
+     "menu": {
+      "precio": 3,
+      "que": {
+       "es": "Patatas y bebida",
+       "ca": "Patates i beguda"
+      }
+     },
+     "foto": {
+      "src": "/img/carta/durum-falafel.webp",
+      "w": 420,
+      "h": 300
+     },
+     "vegetal": true
+    },
+    {
+     "id": "plato-falafel",
+     "nombre": {
+      "es": "Plato falafel",
+      "ca": "Plat falafel"
+     },
+     "precio": 8.5,
+     "menu": {
+      "precio": 1.99,
+      "que": {
+       "es": "Bebida",
+       "ca": "Beguda"
+      }
+     },
+     "foto": {
+      "src": "/img/carta/p-falafel.webp",
+      "w": 420,
+      "h": 300
+     },
+     "vegetal": true
+    }
+   ]
+  }
+ ],
+ "ofertas": [
+  {
+   "id": "pareja",
+   "nombre": {
+    "es": "Menú pareja",
+    "ca": "Menú parella"
+   },
+   "contenido": {
+    "es": "2 dürums, patatas y cola de 1 litro",
+    "ca": "2 dürums, patates i cola d’1 litre"
+   },
+   "precio": 15.95,
+   "tipo": "durum",
+   "raciones": 2
+  },
+  {
+   "id": "super",
+   "nombre": {
+    "es": "Súper oferta",
+    "ca": "Súper oferta"
+   },
+   "contenido": {
+    "es": "2 dürums, 1 döner, patatas y cola de 1 litro",
+    "ca": "2 dürums, 1 döner, patates i cola d’1 litre"
+   },
+   "precio": 20.95,
+   "tipo": "durum",
+   "raciones": 3
+  },
+  {
+   "id": "familiar",
+   "nombre": {
+    "es": "Menú familiar",
+    "ca": "Menú familiar"
+   },
+   "contenido": {
+    "es": "4 dürums, 2 de patatas y cola de 1 litro",
+    "ca": "4 dürums, 2 de patates i cola d’1 litre"
+   },
+   "precio": 27.95,
+   "tipo": "durum",
+   "raciones": 4
+  },
+  {
+   "id": "dos-pizzas",
+   "nombre": {
+    "es": "Dos pizzas",
+    "ca": "Dues pizzes"
+   },
+   "contenido": {
+    "es": "2 pizzas, patatas y cola de 1 litro",
+    "ca": "2 pizzes, patates i cola d’1 litre"
+   },
+   "precio": 24.95,
+   "tipo": "pizza",
+   "raciones": 2
+  },
+  {
+   "id": "tres-pizzas",
+   "nombre": {
+    "es": "Tres pizzas",
+    "ca": "Tres pizzes"
+   },
+   "contenido": {
+    "es": "3 pizzas, 2 de patatas y cola de 2 litros",
+    "ca": "3 pizzes, 2 de patates i cola de 2 litres"
+   },
+   "precio": 34.95,
+   "tipo": "pizza",
+   "raciones": 3
+  }
+ ],
+ "cupones": [],
+ "locales": [
+  {
+   "id": "el-vendrell",
+   "nombre": "El Vendrell",
+   "calle": "Carrer les Mates",
+   "codigoPostal": "43700",
+   "localidad": "El Vendrell",
+   "provincia": "Tarragona",
+   "telefono": "977 40 59 64",
+   "whatsapp": "",
+   "placeId": "ChIJhV-ZbwCLoxIRCQCrPFCSej0",
+   "lat": 41.2254976,
+   "lng": 1.5450186,
+   "valoracion": {
+    "media": 4.7,
+    "numero": 70
+   },
+   "servicios": {
+    "mesa": true,
+    "recoger": true,
+    "domicilio": true
+   },
+   "pedidoOnline": [],
+   "texto": {
+    "es": "El de la fachada naranja, con techo de lamas, lámparas y sitio para venir en grupo.",
+    "ca": "El de la façana taronja, amb sostre de llistons, llums i lloc per venir en grup."
+   },
+   "foto": {
+    "src": "/img/fachada-dia.webp",
+    "peq": "/img/fachada-dia-m.webp",
+    "w": 1241,
+    "h": 1147,
+    "alt": {
+     "es": "Fachada de paneles naranjas con el rótulo Kebab House Restaurant en El Vendrell",
+     "ca": "Façana de panells taronges amb el rètol Kebab House Restaurant al Vendrell"
+    }
+   },
+   "fotoNoche": {
+    "src": "/img/fachada-noche.webp",
+    "peq": "/img/fachada-noche-m.webp",
+    "w": 1319,
+    "h": 1218,
+    "alt": {
+     "es": "La misma fachada al anochecer",
+     "ca": "La mateixa façana al vespre"
+    }
+   },
+   "fotoDentro": {
+    "src": "/img/interior.webp",
+    "peq": "/img/interior-m.webp",
+    "w": 931,
+    "h": 596,
+    "pos": "50% 22%",
+    "alt": {
+     "es": "Interior del local de El Vendrell, con techo de madera y lámparas",
+     "ca": "Interior del local del Vendrell, amb sostre de fusta i llums"
+    }
+   },
+   "horario": {
+    "lunes": {
+     "cerrado": false,
+     "abre": "12:00",
+     "cierra": "24:00"
+    },
+    "martes": {
+     "cerrado": false,
+     "abre": "12:00",
+     "cierra": "24:00"
+    },
+    "miercoles": {
+     "cerrado": false,
+     "abre": "12:00",
+     "cierra": "24:00"
+    },
+    "jueves": {
+     "cerrado": false,
+     "abre": "12:00",
+     "cierra": "24:00"
+    },
+    "viernes": {
+     "cerrado": false,
+     "abre": "12:00",
+     "cierra": "24:00"
+    },
+    "sabado": {
+     "cerrado": false,
+     "abre": "12:00",
+     "cierra": "24:00"
+    },
+    "domingo": {
+     "cerrado": false,
+     "abre": "12:00",
+     "cierra": "24:00"
+    }
+   },
+   "diasEspeciales": []
+  },
+  {
+   "id": "cunit",
+   "nombre": "Cunit",
+   "calle": "Avinguda de Barcelona, 24-26",
+   "codigoPostal": "43881",
+   "localidad": "Cunit",
+   "provincia": "Tarragona",
+   "telefono": "977 53 60 65",
+   "whatsapp": "",
+   "placeId": "ChIJaRSewDOJoxIRoq2WHfnWiA0",
+   "lat": 41.195014,
+   "lng": 1.6180665,
+   "valoracion": {
+    "media": 4.7,
+    "numero": 793
+   },
+   "servicios": {
+    "mesa": true,
+    "recoger": true,
+    "domicilio": false
+   },
+   "pedidoOnline": [],
+   "texto": {
+    "es": "Barra a la vista, terraza en la avenida y el rótulo encendido hasta medianoche.",
+    "ca": "Barra a la vista, terrassa a l’avinguda i el rètol encès fins a mitjanit."
+   },
+   "foto": {
+    "src": "/img/cunit.webp",
+    "peq": "/img/cunit-m.webp",
+    "w": 1500,
+    "h": 937,
+    "alt": {
+     "es": "El rótulo luminoso de Kebab House en Cunit, de noche, con la terraza delante",
+     "ca": "El rètol lluminós de Kebab House a Cunit, de nit, amb la terrassa al davant"
+    }
+   },
+   "fotoDentro": {
+    "src": "/img/barra.webp",
+    "peq": "/img/barra-m.webp",
+    "w": 1176,
+    "h": 1024,
+    "pos": "50% 78%",
+    "alt": {
+     "es": "Barra de Cunit con verduras frescas: tomate, pimiento, maíz y col lombarda",
+     "ca": "Barra de Cunit amb verdures fresques: tomàquet, pebrot, blat de moro i col llombarda"
+    }
+   },
+   "horario": {
+    "lunes": {
+     "cerrado": false,
+     "abre": "12:00",
+     "cierra": "24:00"
+    },
+    "martes": {
+     "cerrado": false,
+     "abre": "12:00",
+     "cierra": "24:00"
+    },
+    "miercoles": {
+     "cerrado": false,
+     "abre": "12:00",
+     "cierra": "24:00"
+    },
+    "jueves": {
+     "cerrado": false,
+     "abre": "12:00",
+     "cierra": "24:00"
+    },
+    "viernes": {
+     "cerrado": false,
+     "abre": "12:00",
+     "cierra": "24:00"
+    },
+    "sabado": {
+     "cerrado": false,
+     "abre": "12:00",
+     "cierra": "24:00"
+    },
+    "domingo": {
+     "cerrado": false,
+     "abre": "12:00",
+     "cierra": "24:00"
+    }
+   },
+   "diasEspeciales": []
+  }
+ ],
+ "opiniones": [
+  {
+   "texto": {
+    "es": "Carta extensa, comida rica, buen servicio, buen local y cantidades ENORMES a buen precio.",
+    "ca": "Carta extensa, comida rica, buen servicio, buen local y cantidades ENORMES a buen precio."
+   },
+   "local": "el-vendrell"
+  },
+  {
+   "texto": {
+    "es": "Mil estrellas! Desde la entrada a la salida el trato del personal es estupendo.",
+    "ca": "Mil estrellas! Desde la entrada a la salida el trato del personal es estupendo."
+   },
+   "local": "el-vendrell"
+  }
+ ],
+ "preguntas": [
+  {
+   "p": {
+    "es": "¿La carne es halal?",
+    "ca": "La carn és halal?"
+   },
+   "r": {
+    "es": "Sí. El sello halal está en nuestra carta.",
+    "ca": "Sí. El segell halal és a la nostra carta."
+   }
+  },
+  {
+   "p": {
+    "es": "¿Hay algo sin carne?",
+    "ca": "Hi ha alguna cosa sense carn?"
+   },
+   "r": {
+    "es": "Falafel en döner, en dürum o en plato, pizzas de verduras y de quesos, y patatas de varios tipos. En la carta puedes ver solo lo que no lleva carne.",
+    "ca": "Falafel en döner, en dürum o en plat, pizzes de verdures i de formatges, i patates de diverses menes. A la carta pots veure només el que no porta carn."
+   }
+  },
+  {
+   "p": {
+    "es": "¿Puedo pedir para llevar?",
+    "ca": "Puc demanar per emportar?"
+   },
+   "r": {
+    "es": "Sí, en los dos locales. Monta el pedido en la carta, elige local y pásanoslo.",
+    "ca": "Sí, als dos locals. Munta la comanda a la carta, tria local i passa’ns-la."
+   }
+  },
+  {
+   "p": {
+    "es": "Tengo una alergia, ¿qué hago?",
+    "ca": "Tinc una al·lèrgia, què faig?"
+   },
+   "r": {
+    "es": "Avísanos antes de pedir, en la barra o por teléfono, y te decimos qué lleva cada plato.",
+    "ca": "Avisa’ns abans de demanar, a la barra o per telèfon, i et diem què porta cada plat."
+   }
+  }
+ ],
+ "escaparate": [
+  {
+   "plato": "taco",
+   "foto": {
+    "src": "/img/taco.webp",
+    "peq": "/img/taco-m.webp",
+    "w": 1500,
+    "h": 1124,
+    "alt": {
+     "es": "Taco a la plancha partido por la mitad, relleno de pollo",
+     "ca": "Taco a la planxa partit per la meitat, farcit de pollastre"
+    }
+   }
+  },
+  {
+   "plato": "plato-gratinado",
+   "foto": {
+    "src": "/img/plato-gratinado.webp",
+    "peq": "/img/plato-gratinado-m.webp",
+    "w": 1000,
+    "h": 967,
+    "alt": {
+     "es": "Plato gratinado en cazuela de barro",
+     "ca": "Plat gratinat en cassola de fang"
+    }
+   },
+   "recortada": true
+  },
+  {
+   "plato": "durum-gratinado",
+   "foto": {
+    "src": "/img/durum-gratinado.webp",
+    "peq": "/img/durum-gratinado-m.webp",
+    "w": 1500,
+    "h": 2000,
+    "alt": {
+     "es": "Dürum gratinado con patatas",
+     "ca": "Dürum gratinat amb patates"
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,5 @@
+---
+import Layout from '../../layouts/Layout.astro'; import Portada from '../Portada.astro'; import Platos from '../Platos.astro'; import Cuantos from '../Cuantos.astro'; import CartaPrevia from '../CartaPrevia.astro'; import Locales from '../Locales.astro'; import Opiniones from '../Opiniones.astro'; import Preguntas from '../Preguntas.astro';
+import { ajustes, texto, type Lang } from '../../lib/web'; const { lang } = Astro.props as { lang: Lang }, t = texto(lang), S: Record<string, any> = { platos: Platos, cuantos: Cuantos, carta: CartaPrevia, locales: Locales, opiniones: Opiniones, preguntas: Preguntas };
+---
+<Layout {lang} ruta="inicio" title={t(ajustes.seo.titulo)} description={t(ajustes.seo.texto)}><Portada {lang} />{ajustes.secciones.filter((s: string) => S[s]).map((s: string) => { const C = S[s]; return <C lang={lang} />; })}</Layout>
