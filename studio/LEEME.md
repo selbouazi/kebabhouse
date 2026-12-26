@@ -14,7 +14,7 @@ Los cambios se apuntan abajo, en «cambios sin publicar»; ahí se repasan y se 
 
 Al final de cada pantalla está *Modo avanzado*: el editor de Sanity, con el historial de cambios y para añadir un local o borrar una sección.
 
-Los agotados se ven en la web al momento. El resto, cuando la web se vuelve a compilar (paso 7).
+Los agotados se ven en la web al momento. El resto, en un minuto: Sanity avisa a Vercel y la web se vuelve a compilar.
 
 No está en el panel: el dibujo del pincho, las tipografías, las palabras de los botones pequeños y el texto de las páginas legales (salvo los datos del titular).
 
@@ -34,4 +34,6 @@ Al compilar, `scripts/cms.mjs` lee lo publicado, baja las fotos nuevas y escribe
 4. **Permitir los agotados al momento:** `npx sanity cors add https://el-dominio --no-credentials`, con cada dirección donde esté la web.
 5. **Publicar el panel:** `npm run deploy` en `studio/`.
 6. **Invitar a los locales:** sanity.io/manage, proyecto, *Members*.
-7. **Que la web se actualice sola:** crear un *deploy hook* en el hosting y ponerlo en sanity.io/manage, *API*, *Webhooks* (dataset `production`; create, update y delete; POST).
+7. **Que la web se actualice sola:** hecho. Un *deploy hook* en Vercel (*Settings*, *Git*) y un webhook en sanity.io/manage (*API*, *Webhooks*). El enlace del hook es privado: no lo pongas en el repositorio.
+
+Al poner dominio propio, repite el paso 4 con esa dirección.
