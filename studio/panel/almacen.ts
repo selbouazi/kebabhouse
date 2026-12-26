@@ -130,6 +130,15 @@ export class Almacen {
       this.#pon({ envio: 'error', error: c === 401 ? 'La sesión ha caducado. Recarga la página y entra otra vez: tus cambios están guardados.' : c === 403 ? 'Esta cuenta no tiene permiso para publicar.' : !c || !navigator.onLine ? 'No hay conexión. Tus cambios están guardados; prueba otra vez.' : 'No se ha podido publicar. Tus cambios están guardados; prueba otra vez.' }); return false
     }
   }
+  #ultimo: [Doc, Doc][] = []
+  /** Cambia y publica de una vez. Devuelve por qué no se ha podido, o nada; si falla, queda como estaba. */
+  async hazlo(f: () => void): Promise<string | undefined> {
+    const antes = this.#e.mio; f(); const T = this.#tocado(); if (!T.length) return
+    if (await this.publica()) { this.#ultimo = T.filter((x): x is [Doc, Doc] => !!x[0]); this.cierraAviso(); return }
+    const { error } = this.#e; this.#pon({ mio: antes, envio: 'nada', error: undefined }); return (error ?? 'No se ha podido guardar.').replace('Tus cambios están guardados; prueba', 'Prueba').replace('Recarga la página y entra otra vez: tus cambios están guardados.', 'Recarga la página y entra otra vez.')
+  }
+  /** «Me he equivocado»: quita solo lo último que se guardó con `hazlo`. */
+  async deshazUltimo() { const U = this.#ultimo; return this.hazlo(() => { const m = new Map(this.#e.mio); for (const [antes, luego] of U) { const d = m.get(antes._id); if (d) m.set(antes._id, mezcla(luego, antes, d)) } this.#pon({ mio: m }) }) }
   cierraAviso() { this.#pon({ envio: 'nada', error: undefined }) }
   async subeFoto(f: Blob) { const r = await this.puente.subirFoto(f); this.#fotos.set(r, URL.createObjectURL(f)); return r }
   urlFoto(f: any, ancho: number): string | null { return f?.asset?._ref ? this.#fotos.get(f.asset._ref) ?? this.puente.urlFoto(f, ancho) : null }

@@ -1,10 +1,10 @@
-// Prueba la interfaz del panel con la demo (no toca Sanity): npm --prefix studio run prueba, y luego node scripts/prueba-interfaz.mjs [carpeta de capturas]
+// Prueba el panel completo («Todo lo demás») con la demo (no toca Sanity): npm --prefix studio run prueba, y luego node scripts/prueba-interfaz.mjs [carpeta de capturas]
 import { chromium } from 'playwright'
 import { readFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 const URL = 'http://localhost:3344', carpeta = process.argv[2], mal = [], ok = (b, t) => { if (!b) mal.push(t); console.log(b ? 'bien ' : 'MAL  ', t) }
 const n = await chromium.launch({ channel: 'chrome' })
-const abre = async (width, height) => { const c = await n.newContext({ viewport: { width, height }, reducedMotion: 'reduce' }), p = await c.newPage(); p.setDefaultTimeout(6000); p.on('pageerror', (e) => ok(false, `error de página: ${e.message}`)); p.on('console', (m) => m.type() === 'error' && !/Failed to load resource|fallo de prueba|otra versión/.test(m.text()) && ok(false, `consola: ${m.text().slice(0, 300)}`)); await p.goto(URL); await p.waitForSelector('.port', { timeout: 30000 }); return p }
+const abre = async (width, height) => { const c = await n.newContext({ viewport: { width, height }, reducedMotion: 'reduce' }), p = await c.newPage(); p.setDefaultTimeout(6000); p.on('pageerror', (e) => ok(false, `error de página: ${e.message}`)); p.on('console', (m) => m.type() === 'error' && !/Failed to load resource|fallo de prueba|otra versión/.test(m.text()) && ok(false, `consola: ${m.text().slice(0, 300)}`)); await p.goto(URL + '/#todo~carta'); await p.waitForSelector('.ca', { timeout: 30000 }); return p }
 const ir = (p, t) => p.locator('nav button:visible', { hasText: new RegExp(`^${t}$`) }).first().click()
 const p = await abre(1280, 850)
 
@@ -29,7 +29,7 @@ for (const d of dif) ok(false, d); ok(!dif.length, 'los campos encajan con el es
 
 const enviados = () => p.evaluate(() => JSON.parse(JSON.stringify(window.prueba.enviados))), foto = async (q, t, full) => carpeta && q.screenshot({ path: `${carpeta}/${t}.png`, fullPage: !!full })
 const pub = p.locator('.pub'), publicar = async () => { await pub.getByRole('button', { name: 'Publicar', exact: true }).click(); await pub.getByText('Publicado.').waitFor() }
-ok(!(await pub.count()), 'sin cambios no sale la franja'); await foto(p, 'pc-inicio')
+ok(!(await pub.count()), 'sin cambios no sale la franja')
 // Agotado y vuelta atrás
 await ir(p, 'Carta'); await foto(p, 'pc-carta'); const b = p.locator('.pt__a').first().getByRole('button').first(), nombre = await p.locator('.pt__t .sub').first().innerText()
 await b.click(); ok((await b.innerText()).includes('Agotado'), 'un toque marca agotado'); await b.click(); ok(!(await pub.count()), 'otro toque lo deja como estaba')
@@ -61,8 +61,8 @@ await p.getByRole('button', { name: /^Nombre y colores/ }).click(); await p.loca
 // Accesibilidad
 const AXE = readFileSync(createRequire(import.meta.url).resolve('axe-core/axe.min.js'), 'utf8')
 const axe = async (q, t) => { await q.evaluate(AXE); const v = await q.evaluate(async () => (await window.axe.run(document, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'] })).violations.map((x) => `${x.id}: ${x.nodes.slice(0, 2).map((y) => y.target + ' ' + (y.any[0]?.message ?? '')).join(' | ')}`)); ok(!v.length, `accesible: ${t} ${v.join('; ')}`) }
-{ const q = await abre(1280, 850); for (const t of ['Inicio', 'Carta', 'Ofertas', 'Locales', 'La web']) { await ir(q, t); await axe(q, t) } await ir(q, 'Carta'); await q.locator('.pt__b').nth(1).click(); await q.waitForLoadState('networkidle'); await axe(q, 'plato'); await foto(q, 'pc-plato2') }
+{ const q = await abre(1280, 850); for (const t of ['Carta', 'Ofertas', 'Locales', 'La web']) { await ir(q, t); await axe(q, t) } await ir(q, 'Carta'); await q.locator('.pt__b').nth(1).click(); await q.waitForLoadState('networkidle'); await axe(q, 'plato'); await foto(q, 'pc-plato2') }
 
 // Móvil: nada se sale de ancho ni hay botones pequeños
-for (const w of [360, 390]) { const m = await abre(w, 780); for (const t of ['Inicio', 'Carta', 'Ofertas', 'Locales', 'La web']) { await ir(m, t); await m.waitForTimeout(250); const r = await m.evaluate(() => { const k = document.querySelector('.kh__todo'); return { ancho: k.scrollWidth - k.clientWidth, peq: [...document.querySelectorAll('.kh button')].filter((x) => { const c = x.getBoundingClientRect(); return c.width && c.height < 40 }).map((x) => x.innerText).slice(0, 4) } }); ok(r.ancho <= 0, `${w} ${t}: sin desbordar (${r.ancho})`); ok(!r.peq.length, `${w} ${t}: botones cómodos ${r.peq}`); if (w === 390) await foto(m, `m-${t.replace(' ', '')}`) } if (w === 390) { await ir(m, 'Carta'); await m.locator('.pt__a button').first().click(); await foto(m, 'm-franja'); await m.locator('.pt__b').first().click(); await m.waitForTimeout(300); await foto(m, 'm-plato') } }
+for (const w of [360, 390]) { const m = await abre(w, 780); for (const t of ['Carta', 'Ofertas', 'Locales', 'La web']) { await ir(m, t); await m.waitForTimeout(250); const r = await m.evaluate(() => { const k = document.querySelector('.kh__todo'); return { ancho: k.scrollWidth - k.clientWidth, peq: [...document.querySelectorAll('.kh button')].filter((x) => { const c = x.getBoundingClientRect(); return c.width && c.height < 40 }).map((x) => x.innerText).slice(0, 4) } }); ok(r.ancho <= 0, `${w} ${t}: sin desbordar (${r.ancho})`); ok(!r.peq.length, `${w} ${t}: botones cómodos ${r.peq}`); if (w === 390) await foto(m, `m-${t.replace(' ', '')}`) } if (w === 390) { await ir(m, 'Carta'); await m.locator('.pt__a button').first().click(); await foto(m, 'm-franja'); await m.locator('.pt__b').first().click(); await m.waitForTimeout(300); await foto(m, 'm-plato') } }
 await n.close(); console.log(mal.length ? `\n${mal.length} fallos` : '\nTodo bien'); process.exit(mal.length ? 1 : 0)

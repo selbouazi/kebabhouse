@@ -1,12 +1,12 @@
 /** El panel de prueba: lee lo publicado (es público) pero «publica» solo en la memoria del navegador. Ni cuenta ni riesgo. */
-import { useState } from 'react'
+import { useSyncExternalStore } from 'react'
 // @ts-expect-error Sanity no trae los tipos de react-dom, y solo hacen falta aquí
 import { createRoot } from 'react-dom/client'
 import proyecto from '../../proyecto.json'
 import { Almacen, type Doc, type Mutacion } from '../almacen'
 import * as campos from '../campos'
 import { direccionFoto } from '../foto'
-import { Panel, type Pantalla } from '../Panel'
+import { Panel } from '../Panel'
 import { schemaTypes } from '../../schemas'
 
 let D: Doc[] | null = null
@@ -21,5 +21,6 @@ const almacen = new Almacen({
   },
 })
 Object.assign(window, { prueba: { almacen, enviados, campos, schemaTypes, docs: () => D } })
-function Prueba() { const [p, pon] = useState<Pantalla>('inicio'); return <Panel almacen={almacen} pantalla={p} onPantalla={pon} extras={[{ t: 'Modo avanzado', on: () => {} }]} /> }
+const oye = (f: () => void) => { addEventListener('hashchange', f); return () => removeEventListener('hashchange', f) }
+function Prueba() { const p = useSyncExternalStore(oye, () => decodeURIComponent(location.hash.slice(1))); return <Panel almacen={almacen} paso={p} onPaso={(x) => { location.hash = x }} extras={[{ t: 'Editor de Sanity', on: () => {} }]} /> }
 createRoot(document.getElementById('panel')!).render(<Prueba />)

@@ -1,25 +1,27 @@
 # Panel de Kebab House
 
-Tiene la misma cara que la web: el rótulo, el muro de paneles, la carta oscura y sus letras. Lo abren los locales desde el móvil o el ordenador, en español.
+Lo abren los locales desde el móvil o el ordenador. Está pensado para quien no sabe de ordenadores: una pregunta por pantalla, botones grandes y un solo botón para guardar. Al guardar se publica y sale «Listo», con «Me he equivocado, déjalo como estaba».
 
-Los cambios se apuntan abajo, en «cambios sin publicar»; ahí se repasan y se deshacen. Nada cambia en la web hasta pulsar *Publicar*. Si se cierra sin publicar, siguen guardados en ese aparato.
+La primera vez pregunta en qué local están y lo recuerda en ese aparato.
 
-| Pantalla | Qué se cambia |
+| Botón | Qué hace |
 |---|---|
-| Inicio | Si cada local está abierto y qué le falta. Accesos a lo de cada día y el aviso |
-| Carta | Un toque en el local marca «Agotado». Al tocar el plato: precio, foto, tamaños, menú, extras, alérgenos. Se busca, se ordena y se añaden platos y secciones |
-| Ofertas | Ofertas con días y fechas, y cupones |
-| Locales | Horario, días especiales, teléfono, WhatsApp, servicios, textos, fotos y dirección |
-| La web | La portada y los bloques como se ven: textos, fotos, orden, opiniones y preguntas. También colores, pedidos, redes, Google y datos legales |
+| Se ha acabado un plato | «Hoy no queda», solo en su local. Lo que falta sale arriba para volver a ponerlo |
+| Cambiar un precio, Cambiar una foto | En los dos locales |
+| Cerrar un día o cambiar horas | Hoy, mañana, otro día o vacaciones; y el horario de cada día |
+| Ofertas, Poner un aviso | Cambiar, hacer una nueva, quitarla; avisos con fin |
+| Otras cosas | Añadir, renombrar o quitar platos, y teléfonos |
+| Otras cosas, *Todo lo demás* | El panel completo: textos, colores, cupones, alérgenos, orden, Google, datos legales. Ahí los cambios se juntan abajo hasta pulsar *Publicar* |
+| Otras cosas, *Editor de Sanity* | Historial de cambios, añadir un local o borrar una sección |
 
-Al final de cada pantalla está *Modo avanzado*: el editor de Sanity, con el historial de cambios y para añadir un local o borrar una sección.
+En el panel fácil se escribe en castellano. Si cambian un texto y no ponen el catalán, la página en catalán lo enseña en castellano.
 
 Los agotados se ven en la web al momento. El resto, en un minuto: Sanity avisa a Vercel y la web se vuelve a compilar.
 
 No está en el panel: el dibujo del pincho, las tipografías, las palabras de los botones pequeños y el texto de las páginas legales (salvo los datos del titular).
 
 ## Cómo funciona
-Las pantallas están en `panel/`: `Panel.tsx` (pantallas), `campos.ts` (qué se puede cambiar), `almacen.ts` (guardar y publicar) y `panel.css`. Si cambias el esquema en `schemas/`, cambia también `campos.ts`: la prueba avisa si no encajan.
+Las pantallas están en `panel/`: `Facil.tsx` (lo de cada día), `Completo.tsx` (todo lo demás), `campos.ts` (qué se puede cambiar), `almacen.ts` (guardar y publicar) y `panel.css`. Si cambias el esquema en `schemas/`, cambia también `campos.ts`: la prueba avisa si no encajan.
 
 - `npm run prueba` en `studio/` abre el panel en http://localhost:3344 sin cuenta; lo que «publica» se queda en el navegador.
 - Con eso abierto, `npm run prueba-interfaz` en la raíz lo prueba entero.

@@ -3,7 +3,7 @@ import { useClient, useWorkspace, type NavbarProps, type SanityClient, type Tool
 import { route, useRouter, useRouterState } from 'sanity/router'
 import { Almacen, type Doc, type Puente } from './almacen'
 import { direccionFoto } from './foto'
-import { Panel, esPantalla } from './Panel'
+import { Panel } from './Panel'
 
 export const TIPOS = ['seccion', 'local', 'ofertas', 'cupones', 'pedido', 'aviso', 'textos', 'fotos', 'opiniones', 'preguntas', 'ajustes']
 function puente(cliente: SanityClient): Puente {
@@ -17,7 +17,7 @@ function puente(cliente: SanityClient): Puente {
 }
 function EnSanity() {
   const cliente = useClient({ apiVersion: '2025-02-19' }), { basePath, auth } = useWorkspace(), router = useRouter(), p = useRouterState((s) => s.pantalla), almacen = useMemo(() => new Almacen(puente(cliente)), [cliente])
-  return <Panel almacen={almacen} pantalla={esPantalla(p) ? p : 'inicio'} onPantalla={(pantalla) => router.navigate({ pantalla })} extras={[{ t: 'Modo avanzado', on: () => router.navigateUrl({ path: `${basePath.replace(/\/$/, '')}/structure` }) }, { t: 'Cerrar sesión', on: () => void auth.logout?.() }]} />
+  return <Panel almacen={almacen} paso={typeof p === 'string' ? p : ''} onPaso={(pantalla) => router.navigate(pantalla ? { pantalla } : {})} extras={[{ t: 'Editor de Sanity', on: () => router.navigateUrl({ path: `${basePath.replace(/\/$/, '')}/structure` }) }, { t: 'Cerrar sesión', on: () => void auth.logout?.() }]} />
 }
 /** Lo primero que se abre. El editor de Sanity queda como «modo avanzado». */
 export const panel: Tool = { name: 'panel', title: 'Panel', component: EnSanity, router: route.create('/', [route.create('/:pantalla')]) }

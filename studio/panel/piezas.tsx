@@ -32,7 +32,7 @@ export function Fichas({ ops, v, on, varias, t }: { ops: [string, string][]; v: 
   return <div className="fichas" role="group" aria-label={t}>{ops.map(([k, x]) => <label key={k} className="ficha"><input type={varias ? 'checkbox' : 'radio'} name={n} checked={L.includes(k)} onChange={() => on(varias ? (L.includes(k) ? L.filter((q) => q !== k) : ops.map(([q]) => q).filter((q) => q === k || L.includes(q))) : k)} /><span>{x}</span></label>)}</div>
 }
 /** Precio con coma, como lo escribe la gente. Mientras no se entienda, se marca. */
-function Numero({ v, on, id, euro, mal }: { v: any; on: (v: any) => void; id: string; euro?: boolean; mal?: boolean }) {
+export function Numero({ v, on, id, euro, mal }: { v: any; on: (v: any) => void; id: string; euro?: boolean; mal?: boolean }) {
   const dice = (n: any) => (typeof n === 'number' && !Number.isNaN(n) ? (euro ? n.toFixed(2) : String(n)).replace('.', ',') : ''), [t, pon] = useState(dice(v)), foco = useRef(false)
   useEffect(() => { if (!foco.current) pon(dice(v)) }, [v])
   return <span className="num"><input id={id} type="text" inputMode="decimal" autoComplete="off" value={t} aria-invalid={mal || undefined} aria-describedby={mal ? `${id}-m` : undefined} onFocus={() => (foco.current = true)} onBlur={() => { foco.current = false; if (typeof v === 'number' && !Number.isNaN(v)) pon(dice(v)) }} onChange={(e) => { const s = e.target.value; pon(s); const n = s.trim().replace('€', '').trim().replace(',', '.'); on(!n ? undefined : /^\d+(\.\d+)?$/.test(n) ? (euro ? Math.round(+n * 100) / 100 : +n) : NaN) }} />{euro && <span aria-hidden="true">€</span>}</span>

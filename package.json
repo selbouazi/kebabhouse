@@ -13,7 +13,7 @@
     "pruebas": "node scripts/pruebas.mjs",
     "auditoria": "node scripts/auditoria.mjs",
     "prueba-panel": "node scripts/prueba-panel.mjs",
-    "prueba-interfaz": "node scripts/prueba-interfaz.mjs"
+    "prueba-interfaz": "node scripts/prueba-facil.mjs && node scripts/prueba-interfaz.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.8",
