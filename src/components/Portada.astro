@@ -1,29 +1,52 @@
 ---
-import Muro from './Muro.astro'; import Rotulo from './Rotulo.astro'; import Estado from './Estado.astro';
-import { ajustes, fotos, locales, rutas, texto, textos as T, type Lang } from '../lib/web'; const { lang } = Astro.props as { lang: Lang }, t = texto(lang), F = fotos.portada, x = (a: string, b: string) => (lang === 'es' ? a : b);
+// El pincho del rótulo, de verdad: gira entre KEBAB y HOUSE y, al bajar, se corta sobre el plato
+import Muro from './Muro.astro'; import Estado from './Estado.astro';
+import { ajustes, fotos, locales, platos, euros, rutas, texto, textos as T, type Lang } from '../lib/web'; const { lang } = Astro.props as { lang: Lang }, t = texto(lang), F = fotos.portada, x = (a: string, b: string) => (lang === 'es' ? a : b);
+const [a, ...b] = (ajustes.nombre as string).split(' '), P = platos.find((p) => p.id === 'plato-kebab');
 ---
-<section class="port">
-  <Muro filas={11} semilla={41} clase="muro--entra" />
-  <div class="marco port__casa">
-    <h1 class="port__rot negro"><span class="oculto">{ajustes.nombre}</span><span class="una" aria-hidden="true"><Rotulo luz /></span><span class="dos" aria-hidden="true"><Rotulo luz dos /></span></h1>
-    <div class="port__info negro"><p class="port__txt">{t(T.portadaTexto)}</p><a class="boton" href={rutas.carta[lang]}>{t(T.boton)}</a></div>
-    <div class="port__vent negro" role="group" aria-label={x('Elige tu local', 'Tria el teu local')}>
-      {locales.map((l) => <button type="button" data-elige={l.id} aria-pressed="false"><span class="sub">{l.nombre}</span><Estado id={l.id} /><span class="port__sel"><span class="si">{x('Tu local', 'El teu local')}</span><span class="no">{x('Elegir este', 'Tria aquest')}</span></span></button>)}
-    </div>
-    <img class="port__plato" src={F.src} srcset={F.peq && `${F.peq} 560w, ${F.src} ${F.w}w`} sizes="(max-width: 63.99rem) 80vw, 44vw" width={F.w} height={F.h} alt={t(F.alt)} fetchpriority="high" />
+<section class="port negro" data-port>
+  <div class="port__fijo" data-fijo>
+    <div class="port__muro" aria-hidden="true"><Muro filas={11} semilla={41} clase="muro--entra" /></div>
+    <h1 class="port__rot"><span class="oculto">{ajustes.nombre}</span><span class="port__a" aria-hidden="true">{a}</span><span class="port__b" aria-hidden="true">{b.join(' ')}</span></h1>
+    <img class="port__plato" data-pla src={F.src} srcset={F.peq && `${F.peq} 560w, ${F.src} ${F.w}w`} sizes="(max-width: 63.99rem) 80vw, 44vw" width={F.w} height={F.h} alt={t(F.alt)} />
+    <img class="port__foto" src="/3d/pincho.webp" srcset="/3d/pincho-m.webp 420w, /3d/pincho.webp 840w" sizes="(max-width: 63.99rem) 62vw, 34vw" width="840" height="1400" alt="" fetchpriority="high" />
+    <canvas class="port__3d" aria-hidden="true"></canvas>
+    <div class="port__pie marco"><div class="port__info"><p class="port__txt">{t(T.portadaTexto)}</p><div class="botones"><a class="boton" href={rutas.carta[lang]}>{t(T.boton)}</a><button type="button" class="boton boton--hueco port__corta" data-corta hidden>{x('Cortar', 'Tallar')}</button></div></div>
+      <div class="port__vent" role="group" aria-label={x('Elige tu local', 'Tria el teu local')}>{locales.map((l) => <button type="button" data-elige={l.id} aria-pressed="false"><span class="sub">{l.nombre}</span><Estado id={l.id} /><span class="port__sel"><span class="si">{x('Tu local', 'El teu local')}</span><span class="no">{x('Elegir este', 'Tria aquest')}</span></span></button>)}</div></div>
+    {P && <div class="port__fin marco"><p class="port__n">{t(P.nombre)}</p>{P.descripcion && <p class="port__txt">{t(P.descripcion)}</p>}<p class="port__pre">{P.precio != null && <span class="precio">{euros(P.precio)}</span>}<button type="button" class="boton" data-plato={P.id}>{x('Añadir al pedido', 'Afegir a la comanda')}</button></p></div>}
   </div>
 </section>
-<style>
-  .port { position: relative; overflow: clip; background: var(--naranja); } .port__casa { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1fr); padding-block: 1.75rem 0; min-height: calc(100svh - var(--cab) - var(--barra)); align-content: start; }
-  .port__rot { font-size: min(27vw, 11rem); padding: .2em .16em .16em; line-height: .8; } .port__rot .una { display: none; } .port__rot :global(.dos .rot) { display: block; line-height: .84; } .port__rot :global(.dos svg) { display: inline-block; height: .74em; vertical-align: -.02em; margin-left: .06em; }
-  .port__info { padding: 0 1.25rem 1.5rem; display: grid; gap: 1.1rem; justify-items: start; } .port__txt { font: 650 var(--t-l)/1.25 var(--ft); font-stretch: 88%; max-width: 24em; }
-  .port__vent { display: grid; grid-template-columns: 1fr 1fr; gap: var(--junta); border-top: var(--junta) solid var(--negro-3); }
-  .port__vent button { position: relative; text-align: left; padding: 1rem 1.25rem; display: grid; gap: .15rem; align-content: start; background: linear-gradient(170deg, var(--negro-2), var(--negro)); } .port__vent button[aria-pressed='true'] { background: var(--ambar); color: var(--negro); --foco: var(--negro); } .port__vent button:focus-visible { outline-offset: -5px; } .port__sel { font-weight: 700; text-decoration: underline; text-underline-offset: .2em; margin-top: .35rem; } .port__vent [aria-pressed='true'] .no, .port__vent [aria-pressed='false'] .si { display: none; } .port__vent [aria-pressed='true'] .port__sel { text-decoration: none; } @media (hover: hover) { .port__vent button[aria-pressed='false']:hover { background: var(--negro-3); } }
-  .port__plato { width: 88%; justify-self: end; margin: -1rem -9% -12% 0; filter: drop-shadow(0 1.25rem 1.25rem rgb(40 10 0 / .45)); }
-  @media (min-width: 64rem) {
-    .port__casa { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); padding-top: clamp(1.5rem, 4vh, 3rem); height: calc(100svh - var(--cab)); min-height: 38rem; max-height: 62rem; } .port__rot { grid-column: 1 / -1; font-size: min(15.2vw, 14.6rem, 33vh); padding: .17em .14em .13em; } .port__rot .una { display: block; } .port__rot .dos { display: none; }
-    .port__info { grid-column: 1; padding: 0 2rem 1.75rem; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 2rem; } .port__vent { grid-column: 1; } .port__vent button { padding: 1.35rem 2rem 1.5rem; }
-    .port__plato { grid-column: 2; grid-row: 2 / span 3; width: min(47vw, 45rem, 82vh); max-width: none; margin: -3.5vw 0 0 0; justify-self: center; align-self: start; }
+<script is:inline>(function () { var s = document.querySelector('[data-port]'); try { if (!matchMedia('(prefers-reduced-motion: reduce)').matches && innerHeight >= 500 && document.createElement('canvas').getContext('webgl2')) s.setAttribute('data-vivo', ''); } catch (e) {} })();</script>
+<script>
+  const sec = document.querySelector<HTMLElement>('[data-port][data-vivo]');
+  if (sec) {
+    const fijo = sec.querySelector<HTMLElement>('[data-fijo]')!, lee = () => { const q = sec.getBoundingClientRect(), p = Math.min(1, Math.max(0, -q.top / Math.max(1, q.height - fijo.offsetHeight))); fijo.style.setProperty('--p', p.toFixed(4)); fijo.toggleAttribute('data-fin', p > .5); };
+    addEventListener('scroll', lee, { passive: true }); addEventListener('resize', lee); lee();
+    const va = async () => { try { const { pincho } = await import('../scripts/pincho3d'), k = await pincho(sec, sec.querySelector('canvas')!, sec.querySelector('[data-pla]')!); sec.setAttribute('data-3d', ''); const b = sec.querySelector<HTMLButtonElement>('[data-corta]')!; b.hidden = false; b.addEventListener('click', () => { k.corta(9); navigator.vibrate?.(20); }); setTimeout(() => k.corta(4), 900); } catch (e) { console.warn('Sin 3D', e); sec.removeAttribute('data-vivo'); } };
+    const espera = () => ('requestIdleCallback' in window ? requestIdleCallback(() => void va(), { timeout: 1500 }) : setTimeout(va, 300)); if (document.readyState === 'complete') espera(); else addEventListener('load', espera, { once: true });
   }
-  @media (prefers-reduced-motion: no-preference) { @supports (animation-timeline: scroll()) { .port__plato { animation: rueda linear both; animation-timeline: scroll(); animation-range: 0 100vh; } @keyframes rueda { to { transform: rotate(38deg); } } } }
+</script>
+<style>
+  .port { position: relative; --p: 0; } .port[data-vivo] { height: 290svh; } .port[data-vivo] .port__fijo { min-height: 0; } .port__fijo { position: sticky; top: var(--cab); height: calc(100svh - var(--cab)); min-height: 34rem; overflow: clip; background: #0d0908; isolation: isolate; touch-action: pan-y; }
+  /* La fachada, a oscuras: solo la ilumina la brasa */
+  .port__muro { position: absolute; inset: 0; opacity: .9; } .port__muro::after { content: ''; position: absolute; inset: 0; background: radial-gradient(55vmax 60vmax at calc(56% + 24% * var(--p)) 46%, rgb(13 9 8 / .28), rgb(13 9 8 / .8) 52%, rgb(13 9 8 / .97) 82%); } .port__muro :global(.muro::after) { background: none !important; }
+  .port__rot { position: static; font: 900 1em/.8 var(--ft); font-stretch: 70%; letter-spacing: -.03em; text-transform: uppercase; } .port__rot span:not(.oculto) { position: absolute; z-index: 1; pointer-events: none; white-space: nowrap; will-change: transform; } .port__a { color: var(--luz); } .port__b { color: var(--rojo-luz); }
+  .port__foto { position: absolute; z-index: 3; left: 50%; top: 50%; height: 70%; width: auto; max-width: none; transform: translate(-50%, -54%); transition: opacity .35s; } .port__3d { position: absolute; inset: 0; z-index: 4; width: 100%; height: 100%; opacity: 0; transition: opacity .35s; pointer-events: none; } [data-3d] .port__3d { opacity: 1; } [data-3d] .port__foto { opacity: 0; }
+  .port__plato { position: absolute; z-index: 2; filter: drop-shadow(0 1.5rem 2rem rgb(0 0 0 / .6)); }
+  .port__pie { position: absolute; z-index: 5; left: 0; right: 0; bottom: 0; } .port__txt { font: 650 var(--t-l)/1.25 var(--ft); font-stretch: 88%; max-width: 22em; text-wrap: balance; } .port__info { display: grid; gap: 1.1rem; justify-items: start; }
+  .port__vent { display: grid; grid-template-columns: 1fr 1fr; gap: var(--junta); } .port__vent button { text-align: left; padding: .8rem 1rem; display: grid; gap: .1rem; align-content: start; background: rgb(36 27 23 / .92); } .port__vent button[aria-pressed='true'] { background: var(--ambar); color: var(--negro); --foco: var(--negro); } .port__vent button:focus-visible { outline-offset: -5px; } .port__sel { font-weight: 700; text-decoration: underline; text-underline-offset: .2em; } .port__vent [aria-pressed='true'] .no, .port__vent [aria-pressed='false'] .si { display: none; } .port__vent [aria-pressed='true'] .port__sel { text-decoration: none; } @media (hover: hover) { .port__vent button[aria-pressed='false']:hover { background: var(--negro-3); } }
+  .port__fin { position: absolute; z-index: 6; left: 0; right: 0; } .port__n { font: 900 clamp(3.25rem, 1.5rem + 7.4vw, 9rem)/.84 var(--ft); font-stretch: 70%; letter-spacing: -.02em; text-transform: uppercase; max-width: 5em; margin-bottom: .22em; } .port__pre { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; margin-top: 1.1rem; } .port__pre .precio { font-size: clamp(2.5rem, 2rem + 2vw, 4rem); color: var(--ambar); }
+  [data-vivo] .port__fin { visibility: hidden; opacity: 0; transform: translateY(2rem); transition: opacity .4s, transform .6s var(--sale), visibility .4s; } [data-vivo] [data-fin] .port__fin { visibility: visible; opacity: 1; transform: none; } [data-vivo] .port__pie { opacity: calc(1 - 5 * var(--p)); transform: translateY(calc(var(--p) * 30%)); } [data-vivo] [data-fin] .port__pie { visibility: hidden; }
+  .port:not([data-vivo]) .port__fin, .port:not([data-vivo]) .port__plato { display: none; }
+  @media (max-width: 63.99rem) {
+    .port__fijo { height: calc(100svh - var(--cab) - var(--barra)); } .port__rot span:not(.oculto) { font-size: 36.5vw; } .port__a { left: 3vw; top: 5%; transform: translateX(calc(var(--p) * -230%)); } .port__rot .port__b { z-index: 5; } .port__b { right: 3.5vw; top: calc(5% + 29.5vw); transform: translateX(calc(var(--p) * 230%)); }
+    .port__pie { padding-bottom: 1rem; display: grid; gap: 1rem; } .port__pie::before { content: ''; position: absolute; inset: -5rem calc(-1 * var(--margen)) 0; z-index: -1; background: linear-gradient(transparent, #0d0908 45%); }
+    .port__plato { width: 86vw; left: 7vw; bottom: 25%; transform: translateY(calc(max(0, 1 - var(--p) * 1.9) * 140%)); } .port__fin { bottom: 1.1rem; } .port__fin .port__txt { font-size: 1.0625rem; } .port__n { font-size: 15.5vw; max-width: none; white-space: nowrap; margin-bottom: .12em; } .port__pre { margin-top: .7rem; }
+  }
+  @media (max-width: 63.99rem) and (max-height: 42rem) { .port__pie { gap: .75rem; padding-bottom: .75rem; } .port__info { gap: .75rem; } .port__txt { font-size: 1.0625rem; } .port__vent button { padding: .6rem .75rem; } .port__vent .port__sel { display: none; } .port__plato { width: min(74vw, 48svh); left: calc(50vw - min(37vw, 24svh)); bottom: 43%; } .port__fin .port__txt { display: none; } }
+  @media (min-width: 64rem) {
+    .port__foto { height: 100%; transform: translate(-50%, -50%); } .port__rot span:not(.oculto) { font-size: min(17vw, 58svh); top: 40%; margin-top: -.42em; } .port__a { right: calc(50% + .37em); transform: translateX(calc(var(--p) * -230%)); } .port__b { left: calc(50% + .37em); transform: translateX(calc(var(--p) * 230%)); }
+    .port__pie { padding-bottom: 2.25rem; display: flex; justify-content: space-between; align-items: end; gap: 2rem; } .port__info { max-width: 27rem; } .port__vent { width: min(27rem, 35vw); }
+    .port__plato { width: min(43vw, 74svh); right: calc(28% - min(21.5vw, 37svh)); bottom: -7svh; transform: translateY(calc(max(0, 1 - var(--p) * 1.9) * 130%)) rotate(calc((1 - var(--p)) * -50deg)); } .port__fin { top: 50%; translate: 0 -50%; }
+  }
 </style>

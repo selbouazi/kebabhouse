@@ -1,0 +1,16 @@
+// La portada 3D sobre la web compilada: carga, fluidez, cortar, arrastrar, pedir, y qué pasa sin 3D o sin movimiento.
+import { chromium } from 'playwright'; import { sirve } from './servidor.mjs'
+const { base, cierra } = await sirve(), b = await chromium.launch({ channel: 'chrome', args: ['--use-angle=d3d11'] }); let mal = 0; const ok = (v, t, x = '') => { if (!v) mal++; console.log(v ? 'bien ' : 'FALLA', t, v ? '' : x) }
+const pag = async (w, h, o = {}, antes) => { const p = await (await b.newContext({ viewport: { width: w, height: h }, ...o })).newPage(); p.setDefaultTimeout(9000); p.on('pageerror', (e) => ok(false, 'error de página', e.message)); if (antes) await antes(p); await p.goto(base + '/'); return p }
+const cachos = (p) => p.evaluate(async () => { let n = 0; const t = performance.now(); await new Promise((r) => { const f = () => (n++, performance.now() - t > 2000 ? r() : requestAnimationFrame(f)); f() }); return Math.round(n / 2) })
+const baja = (p, q) => p.evaluate((q) => { const s = document.querySelector('[data-port]'); scrollTo({ top: (s.offsetHeight - s.querySelector('[data-fijo]').offsetHeight) * q, behavior: 'instant' }) }, q)
+for (const [w, h] of [[1440, 900], [390, 844], [320, 568], [1024, 700], [1920, 1080], [844, 390]]) {
+  const p = await pag(w, h, w < 900 ? { hasTouch: true, isMobile: true } : {}); if (h < 500) { ok(!(await p.locator('[data-vivo]').count()), `${w}x${h} apaisado: foto fija`); await p.locator('[data-elige]').first().click({ trial: true }); await p.screenshot({ path: `${process.argv[2] ?? 'dist'}/portada-${w}.png` }); await p.context().close(); continue } await p.waitForSelector('[data-3d]'); const f = await cachos(p); ok(f > 45, `${w}x${h} va fluido (${f} por segundo)`, f)
+  ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${w} no desborda`); await p.screenshot({ path: `${process.argv[2] ?? 'dist'}/portada-${w}.png` }).catch(() => {})
+  const c = p.locator('[data-corta]'); ok(await c.isVisible(), `${w} se ve Cortar`); await c.click(); await p.locator('[data-elige]').first().click({ trial: true })
+  await baja(p, .95); await p.waitForTimeout(1200); await p.screenshot({ path: `${process.argv[2] ?? 'dist'}/portada-${w}-fin.png` }).catch(() => {}); await p.locator('.port__fin .boton').click(); ok(await p.locator('#dlg-plato').isVisible(), `${w} se puede pedir desde la portada`); await p.context().close()
+}
+{ const p = await pag(1440, 900, { reducedMotion: 'reduce' }); ok(!(await p.locator('[data-vivo]').count()) && (await p.locator('.port__foto').evaluate((i) => i.naturalWidth > 0)), 'sin movimiento: foto fija y portada corta') }
+{ const p = await pag(390, 844, {}, (p) => p.addInitScript(() => { const g = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function (t, ...a) { return /webgl/.test(t) ? null : g.call(this, t, ...a) } })); ok(!(await p.locator('[data-vivo]').count()) && await p.locator('.port__foto').isVisible(), 'sin tarjeta gráfica: foto fija') }
+{ const p = await pag(390, 844, {}, (p) => p.route('**/3d/color*', (r) => r.abort())); await p.waitForFunction(() => !document.querySelector('[data-vivo]')); ok(true, 'si no carga la carne, vuelve a la foto') }
+await b.close(); cierra(); console.log(mal ? `${mal} FALLOS` : 'Todo bien'); process.exit(mal ? 1 : 0)

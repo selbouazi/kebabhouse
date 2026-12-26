@@ -13,11 +13,13 @@
     "pruebas": "node scripts/pruebas.mjs",
     "auditoria": "node scripts/auditoria.mjs",
     "prueba-panel": "node scripts/prueba-panel.mjs",
-    "prueba-interfaz": "node scripts/prueba-facil.mjs && node scripts/prueba-interfaz.mjs"
+    "prueba-interfaz": "node scripts/prueba-facil.mjs && node scripts/prueba-interfaz.mjs",
+    "prueba-portada": "node scripts/prueba-portada.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.8",
-    "astro": "^7.5.3"
+    "astro": "^7.5.3",
+    "three": "^0.188.0"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
