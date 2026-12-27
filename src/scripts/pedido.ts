@@ -18,7 +18,7 @@ const cab = (id: string, t: string, d: HTMLDialogElement) => h('div', { class: '
 
 function abrePlato(id: string) {
   const p = P.get(id); if (!p) return; const i: It = { id, q: 1, ...(p.t && { t: 0 }), ...(p.c && D.carnes.length && { c: D.carnes[0] }) };
-  const pre = h('span', {}), pon = () => { const u = unidad(i); pre.textContent = u == null ? x('Añadir, precio en el local', 'Afegeix, preu al local') : `${x('Añadir', 'Afegeix')} ${euros(u * i.q)}`; };
+  const pre = h('span', {}), pon = () => { const u = unidad(i); pre.textContent = u == null ? x('Añadir al pedido', 'Afegeix a la comanda') : `${x('Añadir', 'Afegeix')} ${euros(u * i.q)}`; };
   const nota = h('textarea', { maxlength: '140', placeholder: x('Sin cebolla, salsa aparte…', 'Sense ceba, salsa a part…'), oninput: () => (i.nota = nota.value.trim().replace(/\s+/g, ' ') || undefined) }) as HTMLTextAreaElement;
   dP.replaceChildren(h('div', { class: 'dlg' }, cab('dlg-plato-t', p.n, dP), p.d && h('p', {}, p.d),
     p.t && fichas('tam', x('Tamaño', 'Mida'), p.t.map(([n, e]) => `${n}, ${euros(e)}`), 'radio', [0], ([s]) => { i.t = s; pon(); }),

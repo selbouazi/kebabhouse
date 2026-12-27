@@ -8,15 +8,15 @@ const [a, ...b] = (ajustes.nombre as string).split(' '), P = platos.find((p) => 
   <div class="port__fijo" data-fijo>
     <div class="port__muro" aria-hidden="true"><Muro filas={11} semilla={41} clase="muro--entra" /></div>
     <h1 class="port__rot"><span class="oculto">{ajustes.nombre}</span><span class="port__a" aria-hidden="true">{a}</span><span class="port__b" aria-hidden="true">{b.join(' ')}</span></h1>
-    <img class="port__plato" data-pla src={F.src} srcset={F.peq && `${F.peq} 560w, ${F.src} ${F.w}w`} sizes="(max-width: 63.99rem) 80vw, 44vw" width={F.w} height={F.h} alt={t(F.alt)} />
-    <img class="port__foto" src="/3d/pincho.webp" srcset="/3d/pincho-m.webp 420w, /3d/pincho.webp 840w" sizes="(max-width: 63.99rem) 62vw, 34vw" width="840" height="1400" alt="" fetchpriority="high" />
+    <img class="port__plato" data-pla src={F.src} srcset={F.peq && `${F.peq} 560w, ${F.src} ${F.w}w`} sizes="(max-width: 63.99rem) 80vw, 44vw" width={F.w} height={F.h} alt={t(F.alt)} fetchpriority="low" />
+    <img class="port__foto" src="/3d/pincho.webp" srcset="/3d/pincho-m.webp 620w, /3d/pincho.webp 840w" sizes="(max-width: 63.99rem) 78vw, 34vw" width="840" height="1400" alt="" fetchpriority="high" />
     <canvas class="port__3d" aria-hidden="true"></canvas>
     <div class="port__pie marco"><div class="port__info"><p class="port__txt">{t(T.portadaTexto)}</p><div class="botones"><a class="boton" href={rutas.carta[lang]}>{t(T.boton)}</a><button type="button" class="boton boton--hueco port__corta" data-corta hidden>{x('Cortar', 'Tallar')}</button></div></div>
       <div class="port__vent" role="group" aria-label={x('Elige tu local', 'Tria el teu local')}>{locales.map((l) => <button type="button" data-elige={l.id} aria-pressed="false"><span class="sub">{l.nombre}</span><Estado id={l.id} /><span class="port__sel"><span class="si">{x('Tu local', 'El teu local')}</span><span class="no">{x('Elegir este', 'Tria aquest')}</span></span></button>)}</div></div>
     {P && <div class="port__fin marco"><p class="port__n">{t(P.nombre)}</p>{P.descripcion && <p class="port__txt">{t(P.descripcion)}</p>}<p class="port__pre">{P.precio != null && <span class="precio">{euros(P.precio)}</span>}<button type="button" class="boton" data-plato={P.id}>{x('Añadir al pedido', 'Afegir a la comanda')}</button></p></div>}
   </div>
 </section>
-<script is:inline>(function () { var s = document.querySelector('[data-port]'); try { if (!matchMedia('(prefers-reduced-motion: reduce)').matches && innerHeight >= 500 && document.createElement('canvas').getContext('webgl2')) s.setAttribute('data-vivo', ''); } catch (e) {} })();</script>
+<script is:inline>(function () { var s = document.querySelector('[data-port]'); try { if (!matchMedia('(prefers-reduced-motion: reduce)').matches && innerHeight >= 500 && document.createElement('canvas').getContext('webgl2', { failIfMajorPerformanceCaveat: true })) s.setAttribute('data-vivo', ''); } catch (e) {} })();</script>
 <script>
   const sec = document.querySelector<HTMLElement>('[data-port][data-vivo]');
   if (sec) {
